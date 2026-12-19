@@ -1,0 +1,48 @@
+# Environment & Secrets (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*.json
+
+# Dependencies & Package Managers
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build & Runtime Outputs
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+.omega/
+/checkpoints/
+# Runtime state: checkpoints, tool journal, ledger, run state, locks (may contain untrusted issue text)
+data/*
+!data/checkpoints/
+data/checkpoints/*
+!data/checkpoints/.gitkeep
+runs/*
+!runs/.gitkeep
+/reports/
+logs/
+*.log
+
+# Testing & Static Analysis Artifacts
+playwright-report/
+test-results/
+.scannerwork/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
