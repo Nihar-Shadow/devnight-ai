@@ -1,7 +1,7 @@
 # DevNight AI
 
 **Challenge:** Night Shift — Your Agents Take the Night Shift\
-**Current Stage:** Phase E — Verification. Tests, security, durability, the startup entrypoint and the live LLM provider are implemented and verified with mocks. **Open:** a live SonarQube Cloud analysis (credentials needed) and a live-credential dry-run rehearsal. See `docs/CURRENT_STATUS.md`. Phase F has not started.
+**Current Stage:** Phase E — Verification complete (71/71 tests passing, 19/19 recovery tests passing, live Gemini dry-run passed, manual Ctrl+C graceful shutdown RUN-006 verified, SonarQube Cloud Quality Gate PASSED). **Phase F (six-hour endurance test) has not been performed yet.** See `docs/CURRENT_STATUS.md`.
 
 DevNight AI is an autonomous GitHub issue triage platform powered by two cooperating AI agents (**Issue Analyst** and **Quality Guardian**) running on **Omega** (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`), developed with **Tirion**, and quality-gated with **SonarQube Cloud**.
 
@@ -34,18 +34,27 @@ DevNight AI is an autonomous GitHub issue triage platform powered by two coopera
    - `OMEGA_DATA_DIR=data`, `OMEGA_LOG_DIR=runs`
    - `SONAR_TOKEN`, `SONAR_PROJECT_KEY`, `SONAR_ORGANIZATION`
 
+### Safety Defaults & Enabling GitHub Writes
+
+DevNight AI runs in **dry-run (read-only) mode by default**: `DEVNIGHT_DRY_RUN` stays `true` unless set to the exact literal `false`. In dry-run mode, zero GitHub write API calls are made (`applyLabelsSafe` and label reconciliation both skip mutations).
+
+To enable approved GitHub write operations (currently limited to `issues.addLabels` for Quality Guardian–approved labels that already exist in the repository):
+1. Grant the fine-grained `GITHUB_TOKEN` **Issues: Read and write** + **Metadata: Read-only** on the single target repository (never Contents, Pull requests, Administration, or Workflows; see `docs/SECURITY_MODEL.md`).
+2. Explicitly set `DEVNIGHT_DRY_RUN=false` in your local `.env`.
+3. Run `npm start` only after verifying dry-run behavior and obtaining approval.
+
 ## Testing & Verification
 
 ```powershell
 npm run typecheck     # TypeScript strict check
 npm run build         # Compile to dist/
-npm test              # Unit, integration, and recovery tests (59 tests)
+npm test              # Unit, integration, and recovery tests (71 tests)
 npm run test:recovery # Crash-recovery, lock, schedule, and app-startup tests (19 tests)
 npm run test:coverage # Generate LCOV coverage (coverage/lcov.info)
 npm run test:e2e      # Playwright smoke test (no UI exists yet)
 ```
 
-Last verified run (2026-12-18, after the final edit): all six commands exit 0. Line coverage of `src/` is 97.4 % and branch coverage 86.0 %. Tests never call real GitHub. "Live mode" tests use a mock Octokit that counts write calls.
+Last verified run (2026-12-20): `typecheck`, `build`, `test` (71/71), `test:recovery` (19/19), and `test:coverage` exit 0. Tests never call real GitHub. "Live mode" tests use a mock Octokit that counts write calls. **The six-hour endurance test has not been performed yet.**
 
 ## Crash Recovery & Nightly Scheduling
 
@@ -67,16 +76,16 @@ npm start   # builds, loads .env if present, starts the daemon (dry-run unless D
 
 ## SonarQube Cloud & Tirion Vortex
 
-Configuration lives in `sonar-project.properties` (`sonar.sources=src`, `sonar.tests=tests`, `sonar.typescript.lcov.reportPaths=coverage/lcov.info`).
+Configuration lives in `sonar-project.properties` (`sonar.projectKey=nihar-shadow_devnight-ai`, `sonar.organization=nihar-shadow`, `sonar.sources=src`, `sonar.tests=tests`, `sonar.javascript.lcov.reportPaths=coverage/lcov.info`).
 
-**Status:** no live analysis has run yet, so the quality gate result is unknown.
+**Status:** SonarQube Cloud Quality Gate **PASSED** (reported ratings: Security A, Reliability A, Maintainability A; coverage 96.3%). The `src/github/duplicates.ts` line 89 `localeCompare()` reliability fix has been applied locally.
 
-1. In SonarQube Cloud (sonarcloud.io), create or choose an organization and create project `devnight-ai` (manual / other-CI analysis).
+1. In SonarQube Cloud (sonarcloud.io), create or choose an organization and create project `nihar-shadow_devnight-ai` (manual / other-CI analysis).
 2. Set `sonar.organization` in `sonar-project.properties` to your organization key.
 3. Set the token in your **local** shell only (never commit it or paste it into chat), then connect Tirion Vortex. Tirion reads the token from stdin; `eu` is sonarcloud.io:
    ```powershell
    # $env:SONAR_TOKEN must already be set in this shell (e.g. from your password manager)
-   $env:SONAR_TOKEN | tirion vortex setup --cloud eu --organization <your-org-key> --project devnight-ai
+   $env:SONAR_TOKEN | tirion vortex setup --cloud eu --organization nihar-shadow --project nihar-shadow_devnight-ai
    tirion vortex status
    ```
 4. Generate coverage and run the scan:

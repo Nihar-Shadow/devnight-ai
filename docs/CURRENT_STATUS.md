@@ -1,8 +1,8 @@
 # Current Status — DevNight AI
 
-- **Last Updated:** 2026-12-19
-- **Current Phase:** Phase E — Verification, final readiness review. Tests, security, durability, the entrypoint, the live provider, and manual graceful shutdown (RUN-006) are verified. **A live dry-run passed against the real Gemini API (Trial 3, 2/2 slots), and manual Ctrl+C shutdown passed (RUN-006).** **Open:** SonarQube Cloud analysis (initial commit + scan; see below).
-- **Phase F (six-hour run):** NOT started. It needs the open items above resolved and explicit user approval.
+- **Last Updated:** 2026-12-20
+- **Current Phase:** Phase E — Verification complete and ready for public publishing review. Tests (71/71), recovery tests (19/19), live Gemini dry-run (Trial 3, 2/2 slots), manual Ctrl+C shutdown (RUN-006), and SonarQube Cloud Quality Gate (**PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage) are complete.
+- **Phase F (six-hour endurance test):** NOT started and NOT performed yet. It requires explicit user approval.
 
 ## LLM Provider Configuration
 
@@ -158,7 +158,7 @@ Preflight (`npm run preflight`) returned `ok: true`, `envFileLoaded: true`, `dry
 | Live LLM provider | **PASS (Gemini, real API)** / mocked only (Anthropic) | Trial 3: 2/2 slots, schema-valid output from both agents |
 | Schedule cadence for the six-hour run | PASS (configured) | 1 h, clean start (`lastRunAt: null`), env and state agree. Verified read-only 2026-12-19 |
 | Token usage / cost telemetry | NOT AVAILABLE | OBS-001 |
-| SonarQube Cloud quality gate | **BLOCKED** (config + scan) | SONAR-001 |
+| SonarQube Cloud quality gate | **PASS** (reported) | `nihar-shadow_devnight-ai`: Quality Gate PASSED (Security A, Reliability A, Maintainability A, 96.3% coverage). `src/github/duplicates.ts:89` `localeCompare()` fix applied (SONAR-001) |
 
 ## Blockers Requiring User Action
 1. ~~Schedule cadence~~ **Done 2026-12-19:** 1-hour clean start applied (see Schedule Cadence). To roll back, copy `data/backups/schedule-state.20261219T-pre-1h-proposal.json` back with the daemon stopped.

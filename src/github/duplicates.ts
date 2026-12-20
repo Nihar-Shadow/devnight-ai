@@ -86,7 +86,7 @@ export function findDuplicateCandidates(
         issueNumber: candidate.number,
         title: candidate.title,
         score,
-        sharedKeywords: sharedKeywords.sort(),
+        sharedKeywords: sharedKeywords.sort((a, b) => a.localeCompare(b)),
         evidence: `Jaccard similarity ${score} based on shared terms: ${sharedKeywords
           .slice(0, 6)
           .join(", ")}`,

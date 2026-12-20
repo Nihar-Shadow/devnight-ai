@@ -168,4 +168,59 @@ describe("GitHub integration modules", () => {
     assert.ok(candidates[0].sharedKeywords.includes("oauth"));
     assert.match(candidates[0].evidence, /Jaccard similarity/);
   });
+
+  it("sorts sharedKeywords alphabetically across case differences, duplicates, and edge cases", () => {
+    // Empty target and empty candidates return no matches.
+    assert.deepEqual(
+      findDuplicateCandidates(
+        { number: 1, title: "", body: "" },
+        [{ number: 2, title: "Zebra alpha", body: "middle" }]
+      ),
+      []
+    );
+    assert.deepEqual(
+      findDuplicateCandidates(
+        { number: 1, title: "Zebra alpha", body: "middle" },
+        []
+      ),
+      []
+    );
+
+    // Self-match is skipped; repeated and mixed-case tokens are lowercased, deduplicated, and sorted.
+    const candidates = findDuplicateCandidates(
+      {
+        number: 10,
+        title: "Zebra MIDDLE alpha ALPHA",
+        body: "beta zebra Beta",
+      },
+      [
+        {
+          number: 10,
+          title: "Zebra MIDDLE alpha ALPHA",
+          body: "beta zebra Beta",
+        },
+        {
+          number: 20,
+          title: "ALPHA beta",
+          body: "middle extra1 extra2",
+        },
+        {
+          number: 30,
+          title: "beta ZEBRA alpha",
+          body: "Middle zebra",
+        },
+      ]
+    );
+
+    assert.equal(candidates.length, 2);
+    assert.equal(candidates[0].issueNumber, 30);
+    assert.deepEqual(candidates[0].sharedKeywords, ["alpha", "beta", "middle", "zebra"]);
+    assert.match(
+      candidates[0].evidence,
+      /shared terms: alpha, beta, middle, zebra$/
+    );
+    assert.equal(candidates[1].issueNumber, 20);
+    assert.deepEqual(candidates[1].sharedKeywords, ["alpha", "beta", "middle"]);
+    assert.ok(candidates[0].score > candidates[1].score);
+  });
 });
