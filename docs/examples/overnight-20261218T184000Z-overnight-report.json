@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": 1,
+  "reportId": "overnight-20261218T184000Z",
+  "syntheticNotice": null,
+  "generatedAt": "2026-12-22T14:34:59.715Z",
+  "window": {
+    "since": "2026-12-18T18:40:00.000Z",
+    "until": "2026-12-19T15:00:00.000Z"
+  },
+  "repository": "Nihar-Shadow/Multi_Agent-Research-Engine",
+  "mode": "Dry run",
+  "status": "partial",
+  "executive": {
+    "headline": "3 of 7 slots succeeded",
+    "summary": "Records span 19 h 40 min and show 23 min of activity. This evidence does not show a continuous six-hour run. 1 unique issue discovered, 1 triaged, with 3 Guardian decisions.",
+    "mostImportantFinding": "API error at discover_issues stopped slot nightly-20261218T184402Z.",
+    "unresolvedProblem": "The service wrote nothing for 18 h 45 min. Check whether these stops were intended, and keep the service running for overnight runs.",
+    "metrics": [
+      {
+        "id": "slots",
+        "label": "Slots succeeded",
+        "value": "3 of 7",
+        "basis": "measured",
+        "note": "4 failed"
+      },
+      {
+        "id": "elapsed",
+        "label": "Elapsed time",
+        "value": "19 h 40 min",
+        "basis": "measured",
+        "note": "First to last record"
+      },
+      {
+        "id": "observed",
+        "label": "Observed activity",
+        "value": "23 min",
+        "basis": "measured",
+        "note": "Time covered by records close enough to prove the service was alive"
+      },
+      {
+        "id": "longest",
+        "label": "Longest continuous stretch",
+        "value": "4 min",
+        "basis": "measured"
+      },
+      {
+        "id": "executing",
+        "label": "Time running slots",
+        "value": "27.5 s",
+        "basis": "measured",
+        "note": "Time inside attempts, without waits between them"
+      },
+      {
+        "id": "issues",
+        "label": "Issues discovered",
+        "value": "1",
+        "basis": "measured",
+        "note": "Unique issues across all slots"
+      },
+      {
+        "id": "decisions",
+        "label": "Guardian decisions",
+        "value": "3",
+        "basis": "measured",
+        "note": "3 approved, 0 rejected, 0 for human review"
+      },
+      {
+        "id": "incidents",
+        "label": "Incidents",
+        "value": "7",
+        "basis": "measured",
+        "note": "2 unresolved"
+      },
+      {
+        "id": "writes",
+        "label": "GitHub changes made",
+        "value": "0",
+        "basis": "measured",
+        "note": "Counted from the execution ledger"
+      }
+    ]
+  },
+  "coverage": {
+    "evidenceStart": "2026-12-18T18:43:47.875Z",
+    "evidenceEnd": "2026-12-19T14:23:59.957Z",
+    "elapsedMs": 70812082,
+    "observedMs": 1417420,
+    "longestObservedMs": 243649,
+    "silenceThresholdMs": 180000,
+    "serviceLogComplete": true,
+    "segments": [
+      {
+        "kind": "observed",
+        "from": "2026-12-18T18:43:47.875Z",
+        "to": "2026-12-18T18:46:34.000Z",
+        "durationMs": 166125
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-18T18:46:34.000Z",
+        "to": "2026-12-19T11:44:31.503Z",
+        "durationMs": 61077503
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-19T11:44:31.503Z",
+        "to": "2026-12-19T11:47:19.123Z",
+        "durationMs": 167620
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-19T11:47:19.123Z",
+        "to": "2026-12-19T12:08:22.155Z",
+        "durationMs": 1263032
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-19T12:08:22.155Z",
+        "to": "2026-12-19T12:11:24.267Z",
+        "durationMs": 182112
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-19T12:11:24.267Z",
+        "to": "2026-12-19T12:25:29.882Z",
+        "durationMs": 845615
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-19T12:25:29.882Z",
+        "to": "2026-12-19T12:28:34.050Z",
+        "durationMs": 184168
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-19T12:28:34.050Z",
+        "to": "2026-12-19T12:41:09.171Z",
+        "durationMs": 755121
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-19T12:41:09.171Z",
+        "to": "2026-12-19T12:43:21.462Z",
+        "durationMs": 132291
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-19T12:43:21.462Z",
+        "to": "2026-12-19T12:43:40.429Z",
+        "durationMs": 18967
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-19T12:43:40.429Z",
+        "to": "2026-12-19T12:44:44.172Z",
+        "durationMs": 63743
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-19T12:44:44.172Z",
+        "to": "2026-12-19T13:32:29.015Z",
+        "durationMs": 2864843
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-19T13:32:29.015Z",
+        "to": "2026-12-19T13:35:17.492Z",
+        "durationMs": 168477
+      },
+      {
+        "kind": "stopped",
+        "from": "2026-12-19T13:35:17.492Z",
+        "to": "2026-12-19T14:06:19.853Z",
+        "durationMs": 1862361
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-19T14:06:19.853Z",
+        "to": "2026-12-19T14:10:23.502Z",
+        "durationMs": 243649
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-19T14:10:23.502Z",
+        "to": "2026-12-19T14:22:10.722Z",
+        "durationMs": 707220
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-19T14:22:10.722Z",
+        "to": "2026-12-19T14:23:59.957Z",
+        "durationMs": 109235
+      }
+    ]
+  },
+  "slots": [
+    {
+      "runId": "nightly-20261218T184402Z",
+      "status": "failed",
+      "scheduledFor": "2026-12-18T18:44:02.000Z",
+      "startedAt": "2026-12-18T18:44:02.914Z",
+      "endedAt": "2026-12-18T18:44:03.665Z",
+      "durationMs": 751,
+      "startDelayMs": 914,
+      "attempts": 1,
+      "completedSteps": [],
+      "failedStep": "discover_issues",
+      "model": "anthropic:claude-opus-5-5",
+      "checkpointPhase": "failed",
+      "checkpointSavedAt": "2026-12-18T18:44:03.653Z",
+      "workflowRunId": "workflow_run_3e6fd262-b4b8-402e-ad72-4e9b1fccf1d3"
+    },
+    {
+      "runId": "nightly-20261219T114446Z",
+      "status": "failed",
+      "scheduledFor": "2026-12-19T11:44:46.000Z",
+      "startedAt": "2026-12-19T11:44:46.527Z",
+      "endedAt": "2026-12-19T11:44:48.745Z",
+      "durationMs": 2218,
+      "startDelayMs": 527,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues"
+      ],
+      "failedStep": "issue_analyst",
+      "model": "anthropic:claude-opus-5-5",
+      "checkpointPhase": "failed",
+      "checkpointSavedAt": "2026-12-19T11:44:48.729Z",
+      "workflowRunId": "workflow_run_0e6566f7-bc26-4c46-ab56-c46aade51102"
+    },
+    {
+      "runId": "nightly-20261219T120837Z",
+      "status": "failed",
+      "scheduledFor": "2026-12-19T12:08:37.000Z",
+      "startedAt": "2026-12-19T12:08:37.194Z",
+      "endedAt": "2026-12-19T12:08:38.772Z",
+      "durationMs": 1578,
+      "startDelayMs": 194,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues"
+      ],
+      "failedStep": "issue_analyst",
+      "model": "google:gemini-2.5-flash",
+      "checkpointPhase": "failed",
+      "checkpointSavedAt": "2026-12-19T12:08:38.760Z",
+      "workflowRunId": "workflow_run_e6e89548-4033-4da1-abec-ba7984e4af8f"
+    },
+    {
+      "runId": "nightly-20261219T122544Z",
+      "status": "failed",
+      "scheduledFor": "2026-12-19T12:25:44.000Z",
+      "startedAt": "2026-12-19T12:25:44.911Z",
+      "endedAt": "2026-12-19T12:25:48.553Z",
+      "durationMs": 3642,
+      "startDelayMs": 911,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian"
+      ],
+      "failedStep": "execute_safe_actions",
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "failed",
+      "checkpointSavedAt": "2026-12-19T12:25:48.540Z",
+      "workflowRunId": "workflow_run_45cca185-6141-4a5f-800f-f3101c33993f"
+    },
+    {
+      "runId": "nightly-20261219T124209Z",
+      "status": "succeeded",
+      "scheduledFor": "2026-12-19T12:42:09.000Z",
+      "startedAt": "2026-12-19T12:42:09.212Z",
+      "endedAt": "2026-12-19T12:42:21.402Z",
+      "durationMs": 12190,
+      "startDelayMs": 212,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian",
+        "execute_safe_actions",
+        "generate_morning_report"
+      ],
+      "failedStep": null,
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "finished",
+      "checkpointSavedAt": "2026-12-19T12:42:21.391Z",
+      "workflowRunId": "workflow_run_a47c2eb3-001c-442d-b2ff-adda8604bb09"
+    },
+    {
+      "runId": "nightly-20261219T124409Z",
+      "status": "succeeded",
+      "scheduledFor": "2026-12-19T12:44:09.000Z",
+      "startedAt": "2026-12-19T12:44:40.463Z",
+      "endedAt": "2026-12-19T12:44:44.165Z",
+      "durationMs": 3702,
+      "startDelayMs": 31463,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian",
+        "execute_safe_actions",
+        "generate_morning_report"
+      ],
+      "failedStep": null,
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "finished",
+      "checkpointSavedAt": "2026-12-19T12:44:44.154Z",
+      "workflowRunId": "workflow_run_c8dcd868-6f6b-4097-a522-c8d6966065b1"
+    },
+    {
+      "runId": "nightly-20261219T140719Z",
+      "status": "succeeded",
+      "scheduledFor": "2026-12-19T14:07:19.000Z",
+      "startedAt": "2026-12-19T14:07:19.883Z",
+      "endedAt": "2026-12-19T14:07:23.344Z",
+      "durationMs": 3461,
+      "startDelayMs": 883,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian",
+        "execute_safe_actions",
+        "generate_morning_report"
+      ],
+      "failedStep": null,
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "finished",
+      "checkpointSavedAt": "2026-12-19T14:07:23.325Z",
+      "workflowRunId": "workflow_run_333a11f0-f06f-4c44-b79e-9cca11ab059c"
+    }
+  ],
+  "agents": [
+    {
+      "name": "Issue Analyst",
+      "role": "Classifies issues and proposes labels",
+      "metrics": [
+        {
+          "id": "analyst.attempted",
+          "label": "Tasks attempted",
+          "value": "6",
+          "basis": "measured",
+          "note": "One task per attempt that reached this agent"
+        },
+        {
+          "id": "analyst.completed",
+          "label": "Tasks completed",
+          "value": "4",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.errors",
+          "label": "Step errors",
+          "value": "2",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.mean",
+          "label": "Average time per task",
+          "value": "1.8 s",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.proposals",
+          "label": "Valid proposals",
+          "value": "3",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.flagged",
+          "label": "Flagged for human review",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.invalid",
+          "label": "Outputs rejected as invalid",
+          "value": "1",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.retries",
+          "label": "Provider retries",
+          "value": "Not recorded",
+          "basis": "unavailable",
+          "note": "Retries inside the model provider are not logged"
+        }
+      ],
+      "evidence": [
+        "data/checkpoints/nightly-20261218T184402Z.json",
+        "data/checkpoints/nightly-20261219T114446Z.json",
+        "data/checkpoints/nightly-20261219T120837Z.json",
+        "data/checkpoints/nightly-20261219T122544Z.json",
+        "data/checkpoints/nightly-20261219T124209Z.json",
+        "data/checkpoints/nightly-20261219T124409Z.json",
+        "data/checkpoints/nightly-20261219T140719Z.json"
+      ]
+    },
+    {
+      "name": "Quality Guardian",
+      "role": "Independently approves or blocks proposals",
+      "metrics": [
+        {
+          "id": "guardian.attempted",
+          "label": "Tasks attempted",
+          "value": "4",
+          "basis": "measured",
+          "note": "One task per attempt that reached this agent"
+        },
+        {
+          "id": "guardian.completed",
+          "label": "Tasks completed",
+          "value": "4",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.errors",
+          "label": "Step errors",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.mean",
+          "label": "Average time per task",
+          "value": "2.4 s",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.approved",
+          "label": "Approved",
+          "value": "3",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.rejected",
+          "label": "Rejected",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.human",
+          "label": "Sent to human review",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.invalid",
+          "label": "Outputs rejected as invalid",
+          "value": "1",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.retries",
+          "label": "Provider retries",
+          "value": "Not recorded",
+          "basis": "unavailable",
+          "note": "Retries inside the model provider are not logged"
+        }
+      ],
+      "evidence": [
+        "data/checkpoints/nightly-20261218T184402Z.json",
+        "data/checkpoints/nightly-20261219T114446Z.json",
+        "data/checkpoints/nightly-20261219T120837Z.json",
+        "data/checkpoints/nightly-20261219T122544Z.json",
+        "data/checkpoints/nightly-20261219T124209Z.json",
+        "data/checkpoints/nightly-20261219T124409Z.json",
+        "data/checkpoints/nightly-20261219T140719Z.json"
+      ]
+    },
+    {
+      "name": "Omega Orchestrator",
+      "role": "Runs, checkpoints and resumes the workflow",
+      "metrics": [
+        {
+          "id": "omega.attempted",
+          "label": "Slots attempted",
+          "value": "7",
+          "basis": "measured"
+        },
+        {
+          "id": "omega.completed",
+          "label": "Slots completed",
+          "value": "3",
+          "basis": "measured"
+        },
+        {
+          "id": "omega.steps",
+          "label": "Workflow steps succeeded",
+          "value": "20 of 24 run",
+          "basis": "measured"
+        },
+        {
+          "id": "omega.errors",
+          "label": "Step errors",
+          "value": "4",
+          "basis": "measured"
+        },
+        {
+          "id": "omega.retries",
+          "label": "Slot retries",
+          "value": "0",
+          "basis": "measured",
+          "note": "Extra attempts of the same slot"
+        },
+        {
+          "id": "omega.resumes",
+          "label": "Resumes from checkpoint",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "omega.checkpoints",
+          "label": "Checkpoints saved",
+          "value": "37",
+          "basis": "measured"
+        }
+      ],
+      "evidence": [
+        "data/schedule-state.json",
+        "data/tool-journal.jsonl",
+        "runs/nightly-20261218T184402Z.jsonl",
+        "runs/nightly-20261219T114446Z.jsonl",
+        "runs/nightly-20261219T120837Z.jsonl",
+        "runs/nightly-20261219T122544Z.jsonl",
+        "runs/nightly-20261219T124209Z.jsonl",
+        "runs/nightly-20261219T124409Z.jsonl",
+        "runs/nightly-20261219T140719Z.jsonl"
+      ]
+    }
+  ],
+  "issues": {
+    "metrics": [
+      {
+        "id": "issues",
+        "label": "Issues discovered",
+        "value": "1",
+        "basis": "measured",
+        "note": "Unique issues across all slots"
+      },
+      {
+        "id": "issues.triaged",
+        "label": "Issues triaged",
+        "value": "1",
+        "basis": "measured",
+        "note": "Issues with a verified Guardian decision"
+      },
+      {
+        "id": "issues.duplicates",
+        "label": "With duplicate candidates",
+        "value": "0",
+        "basis": "measured"
+      },
+      {
+        "id": "issues.related",
+        "label": "Possibly related",
+        "value": "0",
+        "basis": "inferred",
+        "note": "Text overlap below the duplicate threshold, computed by this report"
+      },
+      {
+        "id": "issues.awaiting",
+        "label": "Awaiting a human",
+        "value": "1",
+        "basis": "measured"
+      }
+    ],
+    "byType": {
+      "bug": 1
+    },
+    "byPriority": {
+      "P2": 1
+    },
+    "items": [
+      {
+        "number": 9,
+        "title": "[DevNight AI Test] Login page validation error",
+        "url": "https://github.com/Nihar-Shadow/Multi_Agent-Research-Engine/issues/9",
+        "type": "bug",
+        "priority": "P2",
+        "confidence": 0.95,
+        "proposedLabels": [
+          "bug"
+        ],
+        "approvedLabels": [
+          "bug"
+        ],
+        "rejectedLabels": [],
+        "pendingLabels": [],
+        "decidedIn": "nightly-20261219T140719Z",
+        "rationale": "The issue describes a failure in form validation on the login page where invalid email addresses are accepted without proper error messages, which fits the definition of a bug.",
+        "timesReviewed": 3,
+        "decision": "approve",
+        "decisionNotes": "The proposal correctly identifies the issue as a bug matching the available label bug, and the rationale is well supported by the issue body.",
+        "actionStatus": "dry_run",
+        "duplicateCandidates": [],
+        "possiblyRelated": [],
+        "awaitingHuman": "Approved, but not applied because the service ran in dry-run mode.",
+        "evidence": "data/checkpoints/nightly-20261219T140719Z.json"
+      }
+    ]
+  },
+  "incidents": [
+    {
+      "id": "INC-1",
+      "kind": "api_error",
+      "severity": "high",
+      "title": "API error at discover_issues stopped slot nightly-20261218T184402Z",
+      "whatHappened": "GitHub API error (404): Not Found - https://docs.github.com/rest/issues/labels#list-labels-for-a-repository",
+      "when": "2026-12-18 18:44:03 UTC",
+      "impact": "0 of 5 workflow steps completed.",
+      "recovery": "later_slot_succeeded",
+      "recoveryDetail": "This slot never completed. A later slot (nightly-20261219T124209Z) succeeded.",
+      "nextAction": "Check the configured repository owner and name, and that the token can read that repository.",
+      "evidence": [
+        "runs/nightly-20261218T184402Z.jsonl",
+        "data/checkpoints/nightly-20261218T184402Z.json",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "id": "INC-2",
+      "kind": "api_error",
+      "severity": "high",
+      "title": "API error at issue_analyst stopped slot nightly-20261219T114446Z",
+      "whatHappened": "Model provider anthropic:claude-opus-5-5 failed: 400 {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CiB2XiRA6SFBhK1…",
+      "when": "2026-12-19 11:44:48 UTC",
+      "impact": "1 of 5 workflow steps completed.",
+      "recovery": "later_slot_succeeded",
+      "recoveryDetail": "This slot never completed. A later slot (nightly-20261219T124209Z) succeeded.",
+      "nextAction": "Top up the model provider account, or select another supported provider.",
+      "evidence": [
+        "runs/nightly-20261219T114446Z.jsonl",
+        "data/checkpoints/nightly-20261219T114446Z.json",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "id": "INC-3",
+      "kind": "api_error",
+      "severity": "high",
+      "title": "API error at issue_analyst stopped slot nightly-20261219T120837Z",
+      "whatHappened": "Model provider google:gemini-2.5-flash failed: 404 [{ \"error\": { \"code\": 404, \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend yo…",
+      "when": "2026-12-19 12:08:38 UTC",
+      "impact": "1 of 5 workflow steps completed.",
+      "recovery": "later_slot_succeeded",
+      "recoveryDetail": "This slot never completed. A later slot (nightly-20261219T124209Z) succeeded.",
+      "nextAction": "Configure a model that the provider still offers.",
+      "evidence": [
+        "runs/nightly-20261219T120837Z.jsonl",
+        "data/checkpoints/nightly-20261219T120837Z.json",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "id": "INC-4",
+      "kind": "invalid_model_output",
+      "severity": "high",
+      "title": "Invalid model output at execute_safe_actions stopped slot nightly-20261219T122544Z",
+      "whatHappened": "Invalid recommendedLabels for issue #9.",
+      "when": "2026-12-19 12:25:48 UTC",
+      "impact": "3 of 5 workflow steps completed.",
+      "recovery": "later_slot_succeeded",
+      "recoveryDetail": "This slot never completed. A later slot (nightly-20261219T124209Z) succeeded.",
+      "nextAction": "Compare the agent's saved output in the checkpoint with its output schema, then adjust the schema or prompt.",
+      "evidence": [
+        "runs/nightly-20261219T122544Z.jsonl",
+        "data/checkpoints/nightly-20261219T122544Z.json",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "id": "INC-5",
+      "kind": "silent_period",
+      "severity": "high",
+      "title": "The service wrote nothing for 18 h 45 min",
+      "whatHappened": "7 silent periods with no proof that the service was running. 7 ended with a new service start, so the earlier process had stopped. The cause was not recorded.",
+      "when": "2026-12-18 18:46:34 UTC to 2026-12-19 11:44:31 UTC (16 h 57 min); 2026-12-19 11:47:19 UTC to 2026-12-19 12:08:22 UTC (21 min); 2026-12-19 12:11:24 UTC to 2026-12-19 12:25:29 UTC (14 min); 2026-12-19 12:28:34 UTC to 2026-12-19 12:41:09 UTC (12 min); 2026-12-19 12:43:21 UTC to 2026-12-19 12:43:40 UTC (18.9 s); 2026-12-19 12:44:44 UTC to 2026-12-19 13:32:29 UTC (47 min); 2026-12-19 14:10:23 UTC to 2026-12-19 14:22:10 UTC (11 min)",
+      "impact": "Continuous operation cannot be shown for these periods.",
+      "recovery": "unresolved",
+      "recoveryDetail": "Records resumed after each silent period, but nothing prevents it from happening again.",
+      "nextAction": "Check whether these stops were intended, and keep the service running for overnight runs.",
+      "evidence": [
+        "runs/devnight-service.jsonl",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "id": "INC-6",
+      "kind": "unclean_shutdown",
+      "severity": "low",
+      "title": "7 service sessions ended without a recorded stop",
+      "whatHappened": "The service log has no service.stop event where a session ended. How it ended was not recorded.",
+      "when": "Last events: 2026-12-18 18:46:34 UTC; 2026-12-19 11:47:19 UTC; 2026-12-19 12:11:24 UTC; 2026-12-19 12:28:34 UTC; 2026-12-19 12:43:21 UTC; 2026-12-19 12:44:44 UTC; 2026-12-19 14:10:23 UTC",
+      "impact": "A clean shutdown cannot be confirmed.",
+      "recovery": "contained",
+      "recoveryDetail": "State is checkpointed, so an unclean stop does not lose completed steps.",
+      "nextAction": "Stop the service with a single Ctrl+C so that it records a clean stop.",
+      "evidence": [
+        "runs/devnight-service.jsonl"
+      ]
+    },
+    {
+      "id": "INC-7",
+      "kind": "state_mismatch",
+      "severity": "low",
+      "title": "3 failed slots still marked as running",
+      "whatHappened": "The per-run state file says running, but the scheduler and checkpoint record a failure.",
+      "when": "2026-12-19 11:44:48 UTC; 2026-12-19 12:08:38 UTC; 2026-12-19 12:25:48 UTC",
+      "impact": "Tools that read only the state file would show the wrong status. This report uses the scheduler record.",
+      "recovery": "unresolved",
+      "recoveryDetail": "The state files are unchanged.",
+      "nextAction": "Make the workflow save a failed status when a slot fails.",
+      "evidence": [
+        "data/runs/nightly-20261219T114446Z.json",
+        "data/runs/nightly-20261219T120837Z.json",
+        "data/runs/nightly-20261219T122544Z.json"
+      ]
+    }
+  ],
+  "reliability": [
+    {
+      "id": "rel.checkpoints",
+      "label": "Checkpoints",
+      "value": "4 failed, 3 finished",
+      "basis": "measured",
+      "note": "Final saved phase of each slot"
+    },
+    {
+      "id": "rel.workflow",
+      "label": "Slots that completed all steps",
+      "value": "3 of 7",
+      "basis": "measured"
+    },
+    {
+      "id": "rel.ledger",
+      "label": "Execution ledger",
+      "value": "3 succeeded",
+      "basis": "measured",
+      "note": "Dry-run actions are also recorded here"
+    },
+    {
+      "id": "rel.journal",
+      "label": "Omega journal",
+      "value": "28 records, 0 without an outcome",
+      "basis": "measured"
+    },
+    {
+      "id": "rel.duplicates",
+      "label": "Steps executed twice",
+      "value": "0",
+      "basis": "measured",
+      "note": "Journaled tool steps that succeeded more than once in the same slot"
+    },
+    {
+      "id": "rel.prevented",
+      "label": "Duplicate actions prevented",
+      "value": "0",
+      "basis": "measured",
+      "note": "The safeguard was not triggered in this window"
+    },
+    {
+      "id": "rel.scheduler",
+      "label": "Scheduler",
+      "value": "idle, every 1 h 0 min",
+      "basis": "measured",
+      "note": "State when this report was generated"
+    },
+    {
+      "id": "rel.ticks",
+      "label": "Scheduler checks logged",
+      "value": "54",
+      "basis": "measured"
+    },
+    {
+      "id": "rel.starts",
+      "label": "Service starts",
+      "value": "9",
+      "basis": "measured"
+    },
+    {
+      "id": "rel.memory",
+      "label": "Memory used",
+      "value": "114 to 303 MB",
+      "basis": "measured",
+      "note": "65 samples"
+    }
+  ],
+  "actions": [
+    {
+      "priority": "high",
+      "action": "Check whether these stops were intended, and keep the service running for overnight runs.",
+      "reason": "INC-5: The service wrote nothing for 18 h 45 min",
+      "basis": "inferred",
+      "evidence": [
+        "runs/devnight-service.jsonl",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "priority": "medium",
+      "action": "Review issue #9 and apply the approved label (bug) if you agree.",
+      "reason": "Approved, but not applied because the service ran in dry-run mode. Priority: P2.",
+      "basis": "inferred",
+      "evidence": [
+        "https://github.com/Nihar-Shadow/Multi_Agent-Research-Engine/issues/9"
+      ]
+    },
+    {
+      "priority": "low",
+      "action": "Check the configured repository owner and name, and that the token can read that repository.",
+      "reason": "INC-1: API error at discover_issues stopped slot nightly-20261218T184402Z",
+      "basis": "inferred",
+      "evidence": [
+        "runs/nightly-20261218T184402Z.jsonl",
+        "data/checkpoints/nightly-20261218T184402Z.json",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "priority": "low",
+      "action": "Top up the model provider account, or select another supported provider.",
+      "reason": "INC-2: API error at issue_analyst stopped slot nightly-20261219T114446Z",
+      "basis": "inferred",
+      "evidence": [
+        "runs/nightly-20261219T114446Z.jsonl",
+        "data/checkpoints/nightly-20261219T114446Z.json",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "priority": "low",
+      "action": "Configure a model that the provider still offers.",
+      "reason": "INC-3: API error at issue_analyst stopped slot nightly-20261219T120837Z",
+      "basis": "inferred",
+      "evidence": [
+        "runs/nightly-20261219T120837Z.jsonl",
+        "data/checkpoints/nightly-20261219T120837Z.json",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "priority": "low",
+      "action": "Compare the agent's saved output in the checkpoint with its output schema, then adjust the schema or prompt.",
+      "reason": "INC-4: Invalid model output at execute_safe_actions stopped slot nightly-20261219T122544Z",
+      "basis": "inferred",
+      "evidence": [
+        "runs/nightly-20261219T122544Z.jsonl",
+        "data/checkpoints/nightly-20261219T122544Z.json",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "priority": "low",
+      "action": "Stop the service with a single Ctrl+C so that it records a clean stop.",
+      "reason": "INC-6: 7 service sessions ended without a recorded stop",
+      "basis": "inferred",
+      "evidence": [
+        "runs/devnight-service.jsonl"
+      ]
+    },
+    {
+      "priority": "low",
+      "action": "Make the workflow save a failed status when a slot fails.",
+      "reason": "INC-7: 3 failed slots still marked as running",
+      "basis": "inferred",
+      "evidence": [
+        "data/runs/nightly-20261219T114446Z.json",
+        "data/runs/nightly-20261219T120837Z.json",
+        "data/runs/nightly-20261219T122544Z.json"
+      ]
+    }
+  ],
+  "notRecorded": [
+    "Model token usage and cost.",
+    "Retries made inside the model provider.",
+    "Why a process exited or stopped logging.",
+    "Issues beyond the per-slot discovery limit."
+  ],
+  "audit": {
+    "runIds": [
+      "nightly-20261218T184402Z",
+      "nightly-20261219T114446Z",
+      "nightly-20261219T120837Z",
+      "nightly-20261219T122544Z",
+      "nightly-20261219T124209Z",
+      "nightly-20261219T124409Z",
+      "nightly-20261219T140719Z"
+    ],
+    "sources": [
+      {
+        "path": "runs/devnight-service.jsonl",
+        "state": "read",
+        "records": 158
+      },
+      {
+        "path": "data/schedule-state.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/idempotency-ledger.json",
+        "state": "read",
+        "records": 10
+      },
+      {
+        "path": "data/tool-journal.jsonl",
+        "state": "read",
+        "records": 70
+      },
+      {
+        "path": "data/checkpoints/nightly-20261218T184402Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261218T184402Z.jsonl",
+        "state": "read",
+        "records": 5
+      },
+      {
+        "path": "data/runs/nightly-20261218T184402Z.json",
+        "state": "missing",
+        "records": 0
+      },
+      {
+        "path": "data/checkpoints/nightly-20261219T114446Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261219T114446Z.jsonl",
+        "state": "read",
+        "records": 7
+      },
+      {
+        "path": "data/runs/nightly-20261219T114446Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261219T120837Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261219T120837Z.jsonl",
+        "state": "read",
+        "records": 7
+      },
+      {
+        "path": "data/runs/nightly-20261219T120837Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261219T122544Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261219T122544Z.jsonl",
+        "state": "read",
+        "records": 9
+      },
+      {
+        "path": "data/runs/nightly-20261219T122544Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261219T124209Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261219T124209Z.jsonl",
+        "state": "read",
+        "records": 14
+      },
+      {
+        "path": "data/runs/nightly-20261219T124209Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261219T124409Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261219T124409Z.jsonl",
+        "state": "read",
+        "records": 14
+      },
+      {
+        "path": "data/runs/nightly-20261219T124409Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261219T140719Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261219T140719Z.jsonl",
+        "state": "read",
+        "records": 14
+      },
+      {
+        "path": "data/runs/nightly-20261219T140719Z.json",
+        "state": "read",
+        "records": 1
+      }
+    ]
+  }
+}

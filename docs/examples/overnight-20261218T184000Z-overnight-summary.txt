@@ -1,0 +1,19 @@
+⚠️ DevNight AI overnight report: 3 of 7 slots succeeded
+2026-12-18 18:40:00 UTC to 2026-12-19 15:00:00 UTC, dry run
+
+• Slots succeeded: 3 of 7 (4 failed)
+• Elapsed time: 19 h 40 min
+• Observed activity: 23 min (Time covered by records close enough to prove the service was alive)
+• Longest continuous stretch: 4 min
+• Issues discovered: 1 (Unique issues across all slots)
+• Guardian decisions: 3 (3 approved, 0 rejected, 0 for human review)
+• Incidents: 7 (2 unresolved)
+• GitHub changes made: 0 (Counted from the execution ledger)
+
+Main finding: API error at discoverissues stopped slot nightly-20261218T184402Z.
+Unresolved: The service wrote nothing for 18 h 45 min. Check whether these stops were intended, and keep the service running for overnight runs.
+
+Do first:
+1. high: Check whether these stops were intended, and keep the service running for overnight runs.
+2. medium: Review issue #9 and apply the approved label (bug) if you agree.
+3. low: Check the configured repository owner and name, and that the token can read that repository.

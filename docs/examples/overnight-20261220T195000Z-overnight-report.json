@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 1,
+  "reportId": "overnight-20261220T195000Z",
+  "syntheticNotice": null,
+  "generatedAt": "2026-12-22T14:34:50.530Z",
+  "window": {
+    "since": "2026-12-20T19:50:00.000Z",
+    "until": "2026-12-21T04:00:00.000Z"
+  },
+  "repository": "Nihar-Shadow/Multi_Agent-Research-Engine",
+  "mode": "Dry run",
+  "status": "partial",
+  "executive": {
+    "headline": "7 of 7 slots succeeded, but the night was only partly observed",
+    "summary": "Records span 8 h 0 min and show 1 h 19 min of activity. This evidence does not show a continuous six-hour run. 1 unique issue discovered, 1 triaged, with 7 Guardian decisions.",
+    "mostImportantFinding": "Every slot succeeded, but the logs cover only 1 h 19 min of 8 h 0 min.",
+    "unresolvedProblem": "The service wrote nothing for 6 h 41 min. Check the host's sleep and power logs for these times, then keep the host awake for overnight runs.",
+    "metrics": [
+      {
+        "id": "slots",
+        "label": "Slots succeeded",
+        "value": "7 of 7",
+        "basis": "measured"
+      },
+      {
+        "id": "elapsed",
+        "label": "Elapsed time",
+        "value": "8 h 0 min",
+        "basis": "measured",
+        "note": "First to last record"
+      },
+      {
+        "id": "observed",
+        "label": "Observed activity",
+        "value": "1 h 19 min",
+        "basis": "measured",
+        "note": "Time covered by records close enough to prove the service was alive"
+      },
+      {
+        "id": "longest",
+        "label": "Longest continuous stretch",
+        "value": "1 h 12 min",
+        "basis": "measured"
+      },
+      {
+        "id": "executing",
+        "label": "Time running slots",
+        "value": "58.4 s",
+        "basis": "measured",
+        "note": "Time inside attempts, without waits between them"
+      },
+      {
+        "id": "issues",
+        "label": "Issues discovered",
+        "value": "1",
+        "basis": "measured",
+        "note": "Unique issues across all slots"
+      },
+      {
+        "id": "decisions",
+        "label": "Guardian decisions",
+        "value": "7",
+        "basis": "measured",
+        "note": "7 approved, 0 rejected, 0 for human review"
+      },
+      {
+        "id": "incidents",
+        "label": "Incidents",
+        "value": "2",
+        "basis": "measured",
+        "note": "2 unresolved"
+      },
+      {
+        "id": "writes",
+        "label": "GitHub changes made",
+        "value": "0",
+        "basis": "measured",
+        "note": "Counted from the execution ledger"
+      }
+    ]
+  },
+  "coverage": {
+    "evidenceStart": "2026-12-20T19:50:02.317Z",
+    "evidenceEnd": "2026-12-21T03:50:45.118Z",
+    "elapsedMs": 28842801,
+    "observedMs": 4741969,
+    "longestObservedMs": 4332860,
+    "silenceThresholdMs": 180000,
+    "serviceLogComplete": true,
+    "segments": [
+      {
+        "kind": "observed",
+        "from": "2026-12-20T19:50:02.317Z",
+        "to": "2026-12-20T21:02:15.177Z",
+        "durationMs": 4332860
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-20T21:02:15.177Z",
+        "to": "2026-12-20T21:47:21.127Z",
+        "durationMs": 2705950
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-20T21:47:21.127Z",
+        "to": "2026-12-20T21:47:21.127Z",
+        "durationMs": 0
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-20T21:47:21.127Z",
+        "to": "2026-12-20T23:00:08.315Z",
+        "durationMs": 4367188
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-20T23:00:08.315Z",
+        "to": "2026-12-20T23:00:14.534Z",
+        "durationMs": 6219
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-20T23:00:14.534Z",
+        "to": "2026-12-21T01:02:58.445Z",
+        "durationMs": 7363911
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-21T01:02:58.445Z",
+        "to": "2026-12-21T01:09:11.476Z",
+        "durationMs": 373031
+      },
+      {
+        "kind": "silent",
+        "from": "2026-12-21T01:09:11.476Z",
+        "to": "2026-12-21T03:50:15.259Z",
+        "durationMs": 9663783
+      },
+      {
+        "kind": "observed",
+        "from": "2026-12-21T03:50:15.259Z",
+        "to": "2026-12-21T03:50:45.118Z",
+        "durationMs": 29859
+      },
+      {
+        "kind": "lost",
+        "from": "2026-12-21T03:50:45.118Z",
+        "to": "2026-12-21T04:00:00.000Z",
+        "durationMs": 554882
+      }
+    ]
+  },
+  "slots": [
+    {
+      "runId": "nightly-20261220T195102Z",
+      "status": "succeeded",
+      "scheduledFor": "2026-12-20T19:51:02.000Z",
+      "startedAt": "2026-12-20T19:51:02.383Z",
+      "endedAt": "2026-12-20T19:51:08.034Z",
+      "durationMs": 5651,
+      "startDelayMs": 383,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian",
+        "execute_safe_actions",
+        "generate_morning_report"
+      ],
+      "failedStep": null,
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "finished",
+      "checkpointSavedAt": "2026-12-20T19:51:08.023Z",
+      "workflowRunId": "workflow_run_713889f7-feb7-4484-8134-39357799ba26"
+    },
+    {
+      "runId": "nightly-20261220T205102Z",
+      "status": "succeeded",
+      "scheduledFor": "2026-12-20T20:51:02.000Z",
+      "startedAt": "2026-12-20T20:51:10.382Z",
+      "endedAt": "2026-12-20T20:51:14.637Z",
+      "durationMs": 4255,
+      "startDelayMs": 8382,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian",
+        "execute_safe_actions",
+        "generate_morning_report"
+      ],
+      "failedStep": null,
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "finished",
+      "checkpointSavedAt": "2026-12-20T20:51:14.623Z",
+      "workflowRunId": "workflow_run_c22aaab3-d523-4798-9daa-14890f31dcc0"
+    },
+    {
+      "runId": "nightly-20261220T215102Z",
+      "status": "succeeded",
+      "scheduledFor": "2026-12-20T21:51:02.000Z",
+      "startedAt": "2026-12-20T23:00:08.315Z",
+      "endedAt": "2026-12-20T23:00:14.518Z",
+      "durationMs": 6203,
+      "startDelayMs": 4146315,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian",
+        "execute_safe_actions",
+        "generate_morning_report"
+      ],
+      "failedStep": null,
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "finished",
+      "checkpointSavedAt": "2026-12-20T23:00:14.503Z",
+      "workflowRunId": "workflow_run_03389c1d-cf1f-49e3-bf52-f4aad82602bd"
+    },
+    {
+      "runId": "nightly-20261220T225102Z",
+      "status": "succeeded",
+      "scheduledFor": "2026-12-20T22:51:02.000Z",
+      "startedAt": "2026-12-21T01:02:58.445Z",
+      "endedAt": "2026-12-21T01:03:03.485Z",
+      "durationMs": 5040,
+      "startDelayMs": 7916445,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian",
+        "execute_safe_actions",
+        "generate_morning_report"
+      ],
+      "failedStep": null,
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "finished",
+      "checkpointSavedAt": "2026-12-21T01:03:03.472Z",
+      "workflowRunId": "workflow_run_d342f0bb-0fd9-4889-a53c-b1fae22a7e7b"
+    },
+    {
+      "runId": "nightly-20261220T235102Z",
+      "status": "succeeded",
+      "scheduledFor": "2026-12-20T23:51:02.000Z",
+      "startedAt": "2026-12-21T01:04:03.513Z",
+      "endedAt": "2026-12-21T01:04:07.243Z",
+      "durationMs": 3730,
+      "startDelayMs": 4381513,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian",
+        "execute_safe_actions",
+        "generate_morning_report"
+      ],
+      "failedStep": null,
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "finished",
+      "checkpointSavedAt": "2026-12-21T01:04:07.222Z",
+      "workflowRunId": "workflow_run_83c83546-17ee-4807-8427-ec09378887e1"
+    },
+    {
+      "runId": "nightly-20261221T005102Z",
+      "status": "succeeded",
+      "scheduledFor": "2026-12-21T00:51:02.000Z",
+      "startedAt": "2026-12-21T01:05:07.273Z",
+      "endedAt": "2026-12-21T01:05:11.007Z",
+      "durationMs": 3734,
+      "startDelayMs": 845273,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian",
+        "execute_safe_actions",
+        "generate_morning_report"
+      ],
+      "failedStep": null,
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "finished",
+      "checkpointSavedAt": "2026-12-21T01:05:10.996Z",
+      "workflowRunId": "workflow_run_a88be45c-7a92-4e9d-bd2a-a045bd054944"
+    },
+    {
+      "runId": "nightly-20261221T015102Z",
+      "status": "succeeded",
+      "scheduledFor": "2026-12-21T01:51:02.000Z",
+      "startedAt": "2026-12-21T03:50:15.259Z",
+      "endedAt": "2026-12-21T03:50:45.097Z",
+      "durationMs": 29838,
+      "startDelayMs": 7153259,
+      "attempts": 1,
+      "completedSteps": [
+        "discover_issues",
+        "issue_analyst",
+        "quality_guardian",
+        "execute_safe_actions",
+        "generate_morning_report"
+      ],
+      "failedStep": null,
+      "model": "google:gemini-3.5-flash-lite",
+      "checkpointPhase": "finished",
+      "checkpointSavedAt": "2026-12-21T03:50:45.072Z",
+      "workflowRunId": "workflow_run_5fc676f2-061e-4a0f-90b0-bb84082cbf7a"
+    }
+  ],
+  "agents": [
+    {
+      "name": "Issue Analyst",
+      "role": "Classifies issues and proposes labels",
+      "metrics": [
+        {
+          "id": "analyst.attempted",
+          "label": "Tasks attempted",
+          "value": "7",
+          "basis": "measured",
+          "note": "One task per attempt that reached this agent"
+        },
+        {
+          "id": "analyst.completed",
+          "label": "Tasks completed",
+          "value": "7",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.errors",
+          "label": "Step errors",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.mean",
+          "label": "Average time per task",
+          "value": "4.0 s",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.proposals",
+          "label": "Valid proposals",
+          "value": "7",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.flagged",
+          "label": "Flagged for human review",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.invalid",
+          "label": "Outputs rejected as invalid",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "analyst.retries",
+          "label": "Provider retries",
+          "value": "Not recorded",
+          "basis": "unavailable",
+          "note": "Retries inside the model provider are not logged"
+        }
+      ],
+      "evidence": [
+        "data/checkpoints/nightly-20261220T195102Z.json",
+        "data/checkpoints/nightly-20261220T205102Z.json",
+        "data/checkpoints/nightly-20261220T215102Z.json",
+        "data/checkpoints/nightly-20261220T225102Z.json",
+        "data/checkpoints/nightly-20261220T235102Z.json",
+        "data/checkpoints/nightly-20261221T005102Z.json",
+        "data/checkpoints/nightly-20261221T015102Z.json"
+      ]
+    },
+    {
+      "name": "Quality Guardian",
+      "role": "Independently approves or blocks proposals",
+      "metrics": [
+        {
+          "id": "guardian.attempted",
+          "label": "Tasks attempted",
+          "value": "7",
+          "basis": "measured",
+          "note": "One task per attempt that reached this agent"
+        },
+        {
+          "id": "guardian.completed",
+          "label": "Tasks completed",
+          "value": "7",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.errors",
+          "label": "Step errors",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.mean",
+          "label": "Average time per task",
+          "value": "1.6 s",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.approved",
+          "label": "Approved",
+          "value": "7",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.rejected",
+          "label": "Rejected",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.human",
+          "label": "Sent to human review",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.invalid",
+          "label": "Outputs rejected as invalid",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "guardian.retries",
+          "label": "Provider retries",
+          "value": "Not recorded",
+          "basis": "unavailable",
+          "note": "Retries inside the model provider are not logged"
+        }
+      ],
+      "evidence": [
+        "data/checkpoints/nightly-20261220T195102Z.json",
+        "data/checkpoints/nightly-20261220T205102Z.json",
+        "data/checkpoints/nightly-20261220T215102Z.json",
+        "data/checkpoints/nightly-20261220T225102Z.json",
+        "data/checkpoints/nightly-20261220T235102Z.json",
+        "data/checkpoints/nightly-20261221T005102Z.json",
+        "data/checkpoints/nightly-20261221T015102Z.json"
+      ]
+    },
+    {
+      "name": "Omega Orchestrator",
+      "role": "Runs, checkpoints and resumes the workflow",
+      "metrics": [
+        {
+          "id": "omega.attempted",
+          "label": "Slots attempted",
+          "value": "7",
+          "basis": "measured"
+        },
+        {
+          "id": "omega.completed",
+          "label": "Slots completed",
+          "value": "7",
+          "basis": "measured"
+        },
+        {
+          "id": "omega.steps",
+          "label": "Workflow steps succeeded",
+          "value": "35 of 35 run",
+          "basis": "measured"
+        },
+        {
+          "id": "omega.errors",
+          "label": "Step errors",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "omega.retries",
+          "label": "Slot retries",
+          "value": "0",
+          "basis": "measured",
+          "note": "Extra attempts of the same slot"
+        },
+        {
+          "id": "omega.resumes",
+          "label": "Resumes from checkpoint",
+          "value": "0",
+          "basis": "measured"
+        },
+        {
+          "id": "omega.checkpoints",
+          "label": "Checkpoints saved",
+          "value": "56",
+          "basis": "measured"
+        }
+      ],
+      "evidence": [
+        "data/schedule-state.json",
+        "data/tool-journal.jsonl",
+        "runs/nightly-20261220T195102Z.jsonl",
+        "runs/nightly-20261220T205102Z.jsonl",
+        "runs/nightly-20261220T215102Z.jsonl",
+        "runs/nightly-20261220T225102Z.jsonl",
+        "runs/nightly-20261220T235102Z.jsonl",
+        "runs/nightly-20261221T005102Z.jsonl",
+        "runs/nightly-20261221T015102Z.jsonl"
+      ]
+    }
+  ],
+  "issues": {
+    "metrics": [
+      {
+        "id": "issues",
+        "label": "Issues discovered",
+        "value": "1",
+        "basis": "measured",
+        "note": "Unique issues across all slots"
+      },
+      {
+        "id": "issues.triaged",
+        "label": "Issues triaged",
+        "value": "1",
+        "basis": "measured",
+        "note": "Issues with a verified Guardian decision"
+      },
+      {
+        "id": "issues.duplicates",
+        "label": "With duplicate candidates",
+        "value": "0",
+        "basis": "measured"
+      },
+      {
+        "id": "issues.related",
+        "label": "Possibly related",
+        "value": "0",
+        "basis": "inferred",
+        "note": "Text overlap below the duplicate threshold, computed by this report"
+      },
+      {
+        "id": "issues.awaiting",
+        "label": "Awaiting a human",
+        "value": "1",
+        "basis": "measured"
+      }
+    ],
+    "byType": {
+      "bug": 1
+    },
+    "byPriority": {
+      "P2": 1
+    },
+    "items": [
+      {
+        "number": 9,
+        "title": "[DevNight AI Test] Login page validation error",
+        "url": "https://github.com/Nihar-Shadow/Multi_Agent-Research-Engine/issues/9",
+        "type": "bug",
+        "priority": "P2",
+        "confidence": 0.95,
+        "proposedLabels": [
+          "bug"
+        ],
+        "approvedLabels": [
+          "bug"
+        ],
+        "rejectedLabels": [],
+        "pendingLabels": [],
+        "decidedIn": "nightly-20261221T015102Z",
+        "rationale": "The issue describes a functional flaw where the login page accepts invalid email addresses without showing error messages, which matches the definition of a bug.",
+        "timesReviewed": 7,
+        "decision": "approve",
+        "decisionNotes": "The issue correctly describes a validation bug on the login page and the proposed label 'bug' exists in the available labels list.",
+        "actionStatus": "dry_run",
+        "duplicateCandidates": [],
+        "possiblyRelated": [],
+        "awaitingHuman": "Approved, but not applied because the service ran in dry-run mode.",
+        "evidence": "data/checkpoints/nightly-20261221T015102Z.json"
+      }
+    ]
+  },
+  "incidents": [
+    {
+      "id": "INC-1",
+      "kind": "silent_period",
+      "severity": "high",
+      "title": "The service wrote nothing for 6 h 41 min",
+      "whatHappened": "4 silent periods with no proof that the service was running. 4 ended with the same process logging again. The cause was not recorded.",
+      "when": "2026-12-20 21:02:15 UTC to 2026-12-20 21:47:21 UTC (45 min); 2026-12-20 21:47:21 UTC to 2026-12-20 23:00:08 UTC (1 h 12 min); 2026-12-20 23:00:14 UTC to 2026-12-21 01:02:58 UTC (2 h 2 min); 2026-12-21 01:09:11 UTC to 2026-12-21 03:50:15 UTC (2 h 41 min)",
+      "impact": "5 slots started late, by up to 2 h 11 min. Continuous operation cannot be shown for these periods.",
+      "recovery": "unresolved",
+      "recoveryDetail": "Records resumed after each silent period, but nothing prevents it from happening again.",
+      "nextAction": "Check the host's sleep and power logs for these times, then keep the host awake for overnight runs.",
+      "evidence": [
+        "runs/devnight-service.jsonl",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "id": "INC-2",
+      "kind": "service_death",
+      "severity": "high",
+      "title": "The service stopped logging 9 min before the window ended",
+      "whatHappened": "The last record is at 2026-12-21 03:50:45 UTC. Nothing was logged for the remaining 9 min of the window, and no service.stop was recorded. The cause was not recorded.",
+      "when": "2026-12-21 03:50:45 UTC to 2026-12-21 04:00:00 UTC",
+      "impact": "No work is recorded for this time.",
+      "recovery": "unresolved",
+      "recoveryDetail": "No later service record exists.",
+      "nextAction": "Check whether the service is running, restart it if needed, and look for the cause in the host's logs.",
+      "evidence": [
+        "runs/devnight-service.jsonl"
+      ]
+    }
+  ],
+  "reliability": [
+    {
+      "id": "rel.checkpoints",
+      "label": "Checkpoints",
+      "value": "7 finished",
+      "basis": "measured",
+      "note": "Final saved phase of each slot"
+    },
+    {
+      "id": "rel.workflow",
+      "label": "Slots that completed all steps",
+      "value": "7 of 7",
+      "basis": "measured"
+    },
+    {
+      "id": "rel.ledger",
+      "label": "Execution ledger",
+      "value": "7 succeeded",
+      "basis": "measured",
+      "note": "Dry-run actions are also recorded here"
+    },
+    {
+      "id": "rel.journal",
+      "label": "Omega journal",
+      "value": "42 records, 0 without an outcome",
+      "basis": "measured"
+    },
+    {
+      "id": "rel.duplicates",
+      "label": "Steps executed twice",
+      "value": "0",
+      "basis": "measured",
+      "note": "Journaled tool steps that succeeded more than once in the same slot"
+    },
+    {
+      "id": "rel.prevented",
+      "label": "Duplicate actions prevented",
+      "value": "0",
+      "basis": "measured",
+      "note": "The safeguard was not triggered in this window"
+    },
+    {
+      "id": "rel.scheduler",
+      "label": "Scheduler",
+      "value": "idle, every 1 h 0 min",
+      "basis": "measured",
+      "note": "State when this report was generated"
+    },
+    {
+      "id": "rel.ticks",
+      "label": "Scheduler checks logged",
+      "value": "82",
+      "basis": "measured"
+    },
+    {
+      "id": "rel.starts",
+      "label": "Service starts",
+      "value": "1",
+      "basis": "measured"
+    },
+    {
+      "id": "rel.memory",
+      "label": "Memory used",
+      "value": "54 to 273 MB",
+      "basis": "measured",
+      "note": "83 samples"
+    }
+  ],
+  "actions": [
+    {
+      "priority": "high",
+      "action": "Check the host's sleep and power logs for these times, then keep the host awake for overnight runs.",
+      "reason": "INC-1: The service wrote nothing for 6 h 41 min",
+      "basis": "inferred",
+      "evidence": [
+        "runs/devnight-service.jsonl",
+        "data/schedule-state.json"
+      ]
+    },
+    {
+      "priority": "high",
+      "action": "Check whether the service is running, restart it if needed, and look for the cause in the host's logs.",
+      "reason": "INC-2: The service stopped logging 9 min before the window ended",
+      "basis": "inferred",
+      "evidence": [
+        "runs/devnight-service.jsonl"
+      ]
+    },
+    {
+      "priority": "medium",
+      "action": "Review issue #9 and apply the approved label (bug) if you agree.",
+      "reason": "Approved, but not applied because the service ran in dry-run mode. Priority: P2.",
+      "basis": "inferred",
+      "evidence": [
+        "https://github.com/Nihar-Shadow/Multi_Agent-Research-Engine/issues/9"
+      ]
+    }
+  ],
+  "notRecorded": [
+    "Model token usage and cost.",
+    "Retries made inside the model provider.",
+    "Why a process exited or stopped logging.",
+    "Issues beyond the per-slot discovery limit."
+  ],
+  "audit": {
+    "runIds": [
+      "nightly-20261220T195102Z",
+      "nightly-20261220T205102Z",
+      "nightly-20261220T215102Z",
+      "nightly-20261220T225102Z",
+      "nightly-20261220T235102Z",
+      "nightly-20261221T005102Z",
+      "nightly-20261221T015102Z"
+    ],
+    "sources": [
+      {
+        "path": "runs/devnight-service.jsonl",
+        "state": "read",
+        "records": 158
+      },
+      {
+        "path": "data/schedule-state.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/idempotency-ledger.json",
+        "state": "read",
+        "records": 10
+      },
+      {
+        "path": "data/tool-journal.jsonl",
+        "state": "read",
+        "records": 70
+      },
+      {
+        "path": "data/checkpoints/nightly-20261220T195102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261220T195102Z.jsonl",
+        "state": "read",
+        "records": 14
+      },
+      {
+        "path": "data/runs/nightly-20261220T195102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261220T205102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261220T205102Z.jsonl",
+        "state": "read",
+        "records": 14
+      },
+      {
+        "path": "data/runs/nightly-20261220T205102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261220T215102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261220T215102Z.jsonl",
+        "state": "read",
+        "records": 14
+      },
+      {
+        "path": "data/runs/nightly-20261220T215102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261220T225102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261220T225102Z.jsonl",
+        "state": "read",
+        "records": 14
+      },
+      {
+        "path": "data/runs/nightly-20261220T225102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261220T235102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261220T235102Z.jsonl",
+        "state": "read",
+        "records": 14
+      },
+      {
+        "path": "data/runs/nightly-20261220T235102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261221T005102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261221T005102Z.jsonl",
+        "state": "read",
+        "records": 14
+      },
+      {
+        "path": "data/runs/nightly-20261221T005102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "data/checkpoints/nightly-20261221T015102Z.json",
+        "state": "read",
+        "records": 1
+      },
+      {
+        "path": "runs/nightly-20261221T015102Z.jsonl",
+        "state": "read",
+        "records": 14
+      },
+      {
+        "path": "data/runs/nightly-20261221T015102Z.json",
+        "state": "read",
+        "records": 1
+      }
+    ]
+  }
+}

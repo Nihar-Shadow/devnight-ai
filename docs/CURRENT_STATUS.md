@@ -2,7 +2,7 @@
 
 - **Last Updated:** 2026-12-22
 - **Current Phase:** Phase F — in progress. The overnight dry run (`2026-12-20T19:50:02.317Z` → `2026-12-21T03:50:45.118Z`, `pid=15008`) had 7/7 slots succeed with 0 restarts and 0 GitHub mutations. Its records show only 1 h 19 min of activity in 8 h 0 min, so **continuous six-hour operation is not demonstrated**. See the correction in `docs/SIX_HOUR_RUN_LOG.md`.
-- **Latest Milestone (2026-12-22, not committed):** overnight intelligence report (ADR-008), with the findings of two independent reviews fixed, except those listed as accepted in KNOWN_ISSUES. `npm run typecheck`, `npm run build`, `npm test` (178/178), `npm run test:recovery` (22/22) and `npm run test:e2e` (3/3) pass. Next: user review, then commit. After that, repeat the endurance run on a host that stays awake (needs approval).
+- **Latest Milestone (2026-12-22, committed locally as `bbb55b9`, not pushed):** overnight intelligence report (ADR-008), with the findings of two independent reviews fixed, except those listed as accepted in KNOWN_ISSUES. `npm run typecheck`, `npm run build`, `npm test` (178/178), `npm run test:recovery` (22/22) and `npm run test:e2e` (3/3) pass. The example reports in `docs/examples/` follow in a second, documentation-only commit. Next: user approval to push. After that, repeat the endurance run on a host that stays awake (needs approval).
 - **Previous Milestones (counts at that time):** Tests (71/71), recovery tests (19/19), live Gemini dry-run (Trial 3, 2/2 slots), manual Ctrl+C shutdown (RUN-006), and SonarQube Cloud Quality Gate (**PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage) are complete.
 
 ## LLM Provider Configuration
@@ -175,9 +175,11 @@ Preflight (`npm run preflight`) returned `ok: true`, `envFileLoaded: true`, `dry
 3. ~~RUN-006~~ **Done 2026-12-19:** manual Ctrl+C verified (`service.stop` at `2026-12-19T14:23:59.957Z`, 0 orphan `node` processes, 0 stale locks, checkpoints/journal/ledgers intact, `npm run test:recovery` 19/19 passed).
 
 ## Next Exact Task
-Review and commit the overnight intelligence report (nothing is committed or pushed). Then, with approval, repeat the six-hour run with host sleep disabled and generate its report.
+Get approval to push the two local commits (`bbb55b9` and the example reports). Fix the duplicate-detection slowdown (PERF-001). Then, with approval, repeat the six-hour run with host sleep disabled and generate its report.
 
-**Files in this change:** `src/reports/{evidence,overnight-report,render-text,render-html,generate}.ts`, `src/report.ts` (new); `src/app.ts`, `src/index.ts`, `src/config/environment.ts`, `src/github/duplicates.ts`, `src/logging/run-logger.ts`, `src/omega/workflow.ts`, `src/scheduler/nightly-runner.ts`, `package.json`, `tsconfig.json`; tests in `tests/unit/overnight-report.test.ts`, `tests/unit/overnight-report-review.test.ts`, `tests/unit/duplicate-redaction.test.ts`, `tests/recovery/overnight-report-app.test.ts`, `tests/e2e/dashboard.spec.ts`, `tests/fixtures/overnight-fixture.ts`; `docs/examples/`; docs.
+**Files in `bbb55b9`:** `src/reports/{evidence,overnight-report,render-text,render-html,generate}.ts`, `src/report.ts` (new); `src/app.ts`, `src/index.ts`, `src/config/environment.ts`, `src/github/duplicates.ts`, `src/logging/run-logger.ts`, `src/omega/workflow.ts`, `src/scheduler/nightly-runner.ts`, `package.json`, `tsconfig.json`; tests in `tests/unit/overnight-report.test.ts`, `tests/unit/overnight-report-review.test.ts`, `tests/unit/duplicate-redaction.test.ts`, `tests/recovery/overnight-report-app.test.ts`, `tests/e2e/dashboard.spec.ts`, `tests/fixtures/overnight-fixture.ts`; docs.
+
+**Files in the second commit:** `docs/examples/` (eight report files built from real saved records of two nights, four dashboard screenshots and an index), `docs/CURRENT_STATUS.md`, `docs/KNOWN_ISSUES.md`. No source or configuration changes.
 
 ### Earlier task list (historical)
 Wait for review. Then: (a) ~~apply the 1-hour schedule~~ (done), (b) ~~manual Ctrl+C check RUN-006~~ (done), (c) SonarQube Cloud initial commit, scan, and quality-gate check. Phase F (six-hour run) starts only after SONAR-001 and explicit approval.
