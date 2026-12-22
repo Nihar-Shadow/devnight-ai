@@ -20,7 +20,7 @@ import {
   type GuardianReview,
 } from "../agents/quality-guardian.js";
 import type { GitHubContext } from "../github/client.js";
-import { findDuplicateCandidates, type DuplicateCandidate } from "../github/duplicates.js";
+import { createDuplicateFinder, type DuplicateCandidate } from "../github/duplicates.js";
 import { discoverIssues, type GitHubIssue } from "../github/issues.js";
 import {
   applyLabelsSafe,
@@ -86,8 +86,9 @@ export function createTriageTools(deps: TriageWorkflowDeps): ToolDefinition[] {
       ]);
 
       const duplicateCandidatesByIssue: Record<number, DuplicateCandidate[]> = {};
+      const findDuplicates = createDuplicateFinder(issues);
       for (const issue of issues) {
-        duplicateCandidatesByIssue[issue.number] = findDuplicateCandidates(issue, issues);
+        duplicateCandidatesByIssue[issue.number] = findDuplicates(issue);
       }
 
       lastDiscovered = { issues, availableLabels, duplicateCandidatesByIssue };

@@ -9,7 +9,7 @@ import {
   type GuardianDecision,
   type GuardianReview,
 } from "../agents/quality-guardian.js";
-import { findDuplicateCandidates, type DuplicateCandidate } from "../github/duplicates.js";
+import { createDuplicateFinder, type DuplicateCandidate } from "../github/duplicates.js";
 import type { GitHubIssue } from "../github/issues.js";
 import type { LabelApplicationResult } from "../github/labels.js";
 import type { RunLogRecord } from "../logging/run-logger.js";
@@ -1015,6 +1015,7 @@ function buildIssues(runs: readonly RunFacts[]): IssueReport[] {
   }
   const pool = [...latest.values()].map((e) => e.issue);
   const byNumber = new Map(pool.map((issue) => [issue.number, issue]));
+  const findRelated = createDuplicateFinder(pool);
 
   return [...latest.values()]
     .map(({ run, issue }): IssueReport => {
@@ -1069,7 +1070,7 @@ function buildIssues(runs: readonly RunFacts[]): IssueReport[] {
         duplicateCandidates,
         possiblyRelated: describeMatches(
           issue,
-          findDuplicateCandidates(issue, pool, { minScore: RELATED_MIN_SCORE }).filter((c) => !duplicates.has(c.issueNumber)),
+          findRelated(issue, { minScore: RELATED_MIN_SCORE }).filter((c) => !duplicates.has(c.issueNumber)),
           byNumber
         ),
         awaitingHuman,

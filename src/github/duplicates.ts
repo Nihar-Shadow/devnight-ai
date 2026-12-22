@@ -65,24 +65,68 @@ function showableWords(text: string): Set<string> {
   return new Set(words.filter((w) => !looksRandom(w)).map((w) => w.toLowerCase()));
 }
 
+type IssueText = Pick<GitHubIssue, "number" | "title" | "body">;
+
+interface MatchOptions {
+  readonly minScore?: number;
+  readonly minSharedKeywords?: number;
+}
+
+interface PreparedText {
+  readonly tokens: ReadonlySet<string>;
+  /** Worked out on first use: redaction is the slow part, and most issues match nothing. */
+  readonly showable: () => ReadonlySet<string>;
+}
+
+function prepareText(issue: IssueText): PreparedText {
+  const text = `${issue.title} ${issue.body}`;
+  let showable: ReadonlySet<string> | undefined;
+  return { tokens: tokenize(text), showable: () => (showable ??= showableWords(text)) };
+}
+
+/**
+ * Returns a function that finds the duplicates of one issue among `candidates`. Use one finder for a whole batch:
+ * it processes each issue's text once, however many issues it is compared with. Issues must not change meanwhile.
+ */
+export function createDuplicateFinder(
+  candidates: readonly IssueText[]
+): (target: IssueText, options?: MatchOptions) => DuplicateCandidate[] {
+  // Keyed by object, not by number, so two versions of one issue are never mixed up.
+  const prepared = new Map<IssueText, PreparedText>();
+  const prepare = (issue: IssueText): PreparedText => {
+    const text = prepared.get(issue) ?? prepareText(issue);
+    prepared.set(issue, text);
+    return text;
+  };
+  return (target, options = {}) => matchIssue(target, candidates, prepare, options);
+}
+
 /**
  * Finds potential duplicate issues using Jaccard token similarity and explicit keyword evidence.
  * Every word counts towards the score. Words that may be credentials are counted but not shown.
  */
 export function findDuplicateCandidates(
-  target: Pick<GitHubIssue, "number" | "title" | "body">,
-  candidates: readonly Pick<GitHubIssue, "number" | "title" | "body">[],
-  options: { readonly minScore?: number; readonly minSharedKeywords?: number } = {}
+  target: IssueText,
+  candidates: readonly IssueText[],
+  options: MatchOptions = {}
+): DuplicateCandidate[] {
+  return createDuplicateFinder(candidates)(target, options);
+}
+
+function matchIssue(
+  target: IssueText,
+  candidates: readonly IssueText[],
+  prepare: (issue: IssueText) => PreparedText,
+  options: MatchOptions
 ): DuplicateCandidate[] {
   const minScore = options.minScore ?? 0.3;
   const minSharedKeywords = options.minSharedKeywords ?? 2;
-  const targetTokens = tokenize(`${target.title} ${target.body}`);
+  const { tokens: targetTokens, showable } = prepare(target);
 
   if (targetTokens.size === 0) {
     return [];
   }
 
-  const showable = showableWords(`${target.title} ${target.body}`);
   const results: DuplicateCandidate[] = [];
 
   for (const candidate of candidates) {
@@ -90,7 +134,7 @@ export function findDuplicateCandidates(
       continue;
     }
 
-    const candidateTokens = tokenize(`${candidate.title} ${candidate.body}`);
+    const { tokens: candidateTokens, showable: candidateShowable } = prepare(candidate);
     if (candidateTokens.size === 0) {
       continue;
     }
@@ -106,8 +150,7 @@ export function findDuplicateCandidates(
     const score = Number((sharedKeywords.length / unionSize).toFixed(3));
 
     if (score >= minScore && sharedKeywords.length >= minSharedKeywords) {
-      const candidateShowable = showableWords(`${candidate.title} ${candidate.body}`);
-      const shown = sharedKeywords.filter((w) => showable.has(w) && candidateShowable.has(w));
+      const shown = sharedKeywords.filter((w) => showable().has(w) && candidateShowable().has(w));
       const withheld = sharedKeywords.length - shown.length;
       shown.sort((a, b) => a.localeCompare(b));
       results.push({
