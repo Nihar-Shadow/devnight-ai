@@ -1,6 +1,6 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { assertSafeId, redactSecrets } from "../config/environment.js";
+import { assertSafeId, redactDeep } from "../config/environment.js";
 
 export type RunLogLevel = "info" | "warn" | "error";
 
@@ -59,7 +59,8 @@ export class RunLogger {
       ...(entry.error ? { error: entry.error } : {}),
     };
 
-    const serialized = redactSecrets(JSON.stringify(record), this.knownSecrets);
+    // Redacting the values, not the serialized line, keeps every line valid JSON.
+    const serialized = JSON.stringify(redactDeep(JSON.parse(JSON.stringify(record)) as RunLogRecord, this.knownSecrets));
     appendFileSync(this.logFilePath, `${serialized}\n`, "utf8");
     return JSON.parse(serialized) as RunLogRecord;
   }

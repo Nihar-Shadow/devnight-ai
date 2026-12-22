@@ -55,3 +55,18 @@
   - `LLM_PROVIDER` accepts `google` (`GEMINI_API_KEY`, default `gemini-3.5-flash-lite`) and `anthropic` (`LLM_API_KEY`, default `claude-opus-5-5`). Both go through Omega `createProviderFromModel`. The code never switches provider or model automatically.
   - Each agent spec declares its output JSON Schema in `metadata.omega.framework.output.schema`, which Omega sends as the vendor's native structured-output field. The deterministic parsers and Guardian policies stay in place as the authoritative validation.
 - **Consequences:** Gemini Trial 3 passed 2/2 slots with schema-valid output from both agents. Anthropic stays supported but has no live verification. Token usage is not recorded yet (OBS-001).
+
+## ADR-008: Overnight Report Is Rebuilt From Saved Evidence After Each Slot
+- **Date:** 2026-12-22
+- **Status:** Accepted
+- **Context:** The morning report is written by the last workflow step. A failed slot therefore had no report, and a successful one was reported before its final checkpoint and scheduler result existed. A failed report write could also fail the run.
+- **Decision:**
+  - The overnight report is generated outside the workflow, in the scheduler's `onTick`, once the slot's result has been saved. Errors are logged as `report.failed` and swallowed. The existing workflow step now swallows its own report-writing errors too.
+  - All formats print one model. Each figure is marked `measured`, `inferred` or `unavailable`. Recommendations are always `inferred`.
+  - Elapsed time and observed activity are separate. Only the moment of each saved record proves activity, so a long slot proves nothing about the time between its records. A gap longer than three poll intervals (at least 2 and at most 15 minutes) counts as silent. Every service start or stop ends a continuous stretch. A six-hour claim needs one unbroken six-hour stretch and a complete service log: a damaged line could hide a restart.
+  - A service that goes quiet before the window ends, with no `service.stop`, is an unresolved incident. This includes one that was already dead when the window opened, and one whose death only later records prove. A live process id counts for at most 15 minutes of silence, because ids are reused. A night with silent or lost time is reported as partial even when every slot succeeded.
+  - All evidence is untrusted. The collector redacts it before anything is shortened, decoding nested JSON first, and drops malformed records but reports them as an incident. The run logger uses the same redaction. Duplicate and related issues show only words that appear in both titles. In the workflow, duplicate scores compare every word, and words that may be credentials are left out of the shown terms.
+  - Approved, rejected, pending and proposed labels are separate. "Approved" always comes from the Guardian's latest decision.
+  - The dashboard has no script and a CSP that blocks scripts and remote content, because issue text is untrusted.
+  - The per-slot `*-morning-report.*` files keep their name and format. A service session gets one overnight report per 24 hours of uptime.
+- **Consequences:** Reports can be rebuilt for past nights. A report describes the files as they are when it is generated, so scheduler state in a report about an old window is current, not historical. The live report is refreshed only after a slot, so run `npm run report` for the latest state.

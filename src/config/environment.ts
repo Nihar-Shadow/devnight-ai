@@ -72,9 +72,28 @@ const SECRET_TOKEN_PATTERNS = [
   /github_pat_[A-Za-z0-9_]+/g,
   /gh[ousr]_[A-Za-z0-9_]+/g,
   /sq[pua]_[A-Za-z0-9]+/g,
-  /sk-[A-Za-z0-9_-]+/g,
+  // Not inside a word such as "task-queue". Escapes and colour codes before a key (\n, %3D, \u0022, ESC[31m) are not words.
+  /(?:(?<![A-Za-z0-9])|(?<=\\(?:[bfnrtv]|[0-7]{1,3}))|(?<=(?:%(?:25)?|\\x)[0-9A-Fa-f]{2})|(?<=\[[0-9;]{0,12}m)|(?<=\\u[0-9A-Fa-f]{4}))sk-[A-Za-z0-9_-]{3,}/g,
+  // Joined to other text, only a shape that no ordinary word has.
+  /sk-(?:ant-[a-z]+\d{2}-[A-Za-z0-9_-]+|or-v\d-[A-Za-z0-9]+|(?:proj|svcacct|admin)-(?=[A-Za-z_-]{0,200}\d)[A-Za-z0-9_-]{20,}|[A-Za-z0-9]{32,})/g,
   /AIza[0-9A-Za-z_-]{16,}/g,
   /Bearer\s+[A-Za-z0-9._-]+/gi,
+  /(?:[Bb]asic|BASIC)\s+(?=[a-z+/]{0,200}[0-9A-Z])[A-Za-z0-9+/]{16,}={0,2}/g,
+  /hooks\.slack\.com\/services\/[A-Za-z0-9/_-]+/g,
+  /discord(?:app)?\.com\/api\/webhooks\/\d+\/[A-Za-z0-9_-]+/g,
+  /A(?:KIA|SIA)[A-Z0-9]{16}/g, // AWS access key ids
+  /AQ\.[A-Za-z0-9_-]{20,}/g, // newer Google API keys
+  /xox[a-z]-[A-Za-z0-9-]{10,}/g, // Slack
+  /glpat-[A-Za-z0-9_-]{16,}/g, // GitLab
+  /npm_[A-Za-z0-9]{30,}/g,
+  /hf_[A-Za-z0-9]{30,}/g, // Hugging Face
+  /[rs]k_(?:live|test)_[A-Za-z0-9]{10,}/g, // Stripe
+  /eyJ[A-Za-z0-9_-]{8,2000}\.[A-Za-z0-9_-]{8,}(?:\.[A-Za-z0-9_-]*)?/g, // JWT
+  // Line breaks in a key may be real, or literal \n escaped any number of times. Never consumes a quote.
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----(?:(?!-----END)(?:\\+[nrt/]|[^"\\]))*(?:-----END [A-Z ]*PRIVATE KEY-----)?/g,
+  /(?<=:\/\/)[^\s"'\\/:@]+:[^\s"'\\/@]+(?=@)/g, // user:password@ in a URL
+  // A labelled value with a digit in it, quoted or not. Links are kept: "Reset password: https://…".
+  /(?<=(?:api[_-]?key|(?:access|account)[_-]?key|token|secret|password|passwd)\\*["']?\s?[:=]\s?\\*["']?)(?!https?:)(?=[^\s"'\\,;{}[\]]{0,200}\d)[^\s"'\\,;{}[\]]{8,}/gi,
 ];
 
 function isMissingOrPlaceholder(value: string | undefined): boolean {
@@ -170,4 +189,92 @@ export function redactSecrets(input: string, knownSecrets: readonly string[] = [
   }
 
   return output;
+}
+
+/** Shortest fragment of a known secret that is treated as that secret, for evidence that was already cut up. */
+const MIN_SECRET_FRAGMENT = 8;
+
+function redactFragments(text: string, secret: string): string {
+  if (secret.length <= MIN_SECRET_FRAGMENT) {
+    return text;
+  }
+  const pieces = new Set<string>();
+  for (let i = 0; i + MIN_SECRET_FRAGMENT <= secret.length; i++) {
+    const piece = secret.slice(i, i + MIN_SECRET_FRAGMENT);
+    // Past the beginning, a piece made only of small letters could be an ordinary word.
+    if (i === 0 || /[0-9A-Z]/.test(piece)) {
+      pieces.add(piece);
+    }
+  }
+  let output = "";
+  let copied = 0;
+  for (let at = 0; at + MIN_SECRET_FRAGMENT <= text.length; at++) {
+    if (!pieces.has(text.slice(at, at + MIN_SECRET_FRAGMENT))) {
+      continue;
+    }
+    let end = at + MIN_SECRET_FRAGMENT;
+    while (end < text.length && secret.includes(text.slice(at, end + 1))) {
+      end += 1;
+    }
+    output += `${text.slice(copied, at)}[REDACTED]`;
+    copied = end;
+    at = end - 1;
+  }
+  return output + text.slice(copied);
+}
+
+/** Redacts secrets, including pieces of a known secret that an earlier truncation left behind. */
+export function redactText(text: string, knownSecrets: readonly string[]): string {
+  const clean = (raw: string) => knownSecrets.reduce(redactFragments, redactSecrets(raw, knownSecrets));
+  // An escaped letter can hide a secret in text that is not JSON. Decode only when that reveals one.
+  const decoded = text.replace(/\\+u00([2-7][0-9a-f])/gi, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
+  const cleanDecoded = clean(decoded);
+  const output = cleanDecoded === decoded ? text : cleanDecoded;
+  // Node quotes a piece of the file in this error, which can be a piece of a secret.
+  return output.replace(/(Unexpected token )[\s\S]*?( is not valid JSON)/g, "$1in content that$2");
+}
+
+const SECRET_KEY_RE = /(?:api[_-]?key|(?:access|account)[_-]?key|private[_-]?key|token|secret|password|passwd)$/i;
+
+function parseJsonContainer(text: string): object | undefined {
+  if (!/^\s*[{[]/.test(text)) {
+    return undefined;
+  }
+  try {
+    return JSON.parse(text) as object;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Redacts every string and object key in a parsed value, and any string stored under a credential-like key.
+ * JSON stored inside a string is decoded first, so escapes such as \u0067 cannot hide a secret.
+ */
+export function redactDeep<T>(value: T, knownSecrets: readonly string[]): T {
+  if (typeof value === "string") {
+    try {
+      const nested = parseJsonContainer(value);
+      const redacted = nested && JSON.stringify(redactDeep(nested, knownSecrets));
+      if (redacted && redacted !== JSON.stringify(nested)) {
+        return redacted as T;
+      }
+    } catch {
+      // Nested too deeply to walk: redact it as plain text.
+    }
+    // Also for clean JSON: a parser drops the first of two equal keys, so its value was not checked above.
+    return redactText(value, knownSecrets) as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => redactDeep(item, knownSecrets)) as T;
+  }
+  if (typeof value === "object" && value !== null) {
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [
+        redactText(k, knownSecrets),
+        typeof v === "string" && v !== "" && SECRET_KEY_RE.test(k) ? "[REDACTED]" : redactDeep(v, knownSecrets),
+      ])
+    ) as T;
+  }
+  return value;
 }

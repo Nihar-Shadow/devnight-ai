@@ -1,6 +1,6 @@
 # Implementation Plan — DevNight AI
 
-> **Current Stage (2026-12-18):** Phases A–D complete. Phase E: verification, security hardening and readiness implementation are done. Blocked on manual SonarQube Cloud setup and a live-credential rehearsal. Phase F not started (awaiting approval).
+> **Current Stage (2026-12-22):** Phases A–D complete. Phase E: verification, security hardening, readiness and the live-credential rehearsal are done. Phase F is in progress: the overnight dry run of 2026-12-20 had 7/7 slots succeed, but did not show six continuous hours (RUN-008). It must be repeated, with approval. The last reported SonarQube Cloud result predates the overnight report code, which has not been scanned.
 
 ## Phase A — Plan (Complete)
 - Inspected `@future-agi/omega-core@1.4.2` exports and verified `@future-agi/omega-sdk@1.4.2` & `@future-agi/omega-memory@1.4.2` compatibility with Node.js `v26.13.1`.
@@ -43,4 +43,5 @@
 - [x] Readiness tests (`tests/recovery/app-startup.test.ts`, `tests/unit/llm-provider.test.ts`).
 - [ ] **Manual:** SonarQube Cloud org/token → live scan and quality gate (SONAR-001).
 - [ ] **Manual + approval:** live-credential dry-run rehearsal (one short slot, `DEVNIGHT_DRY_RUN=true`) to verify RUN-005 and the Ctrl+C path (RUN-006).
-- [ ] **Phase F (approval required):** six-hour endurance run.
+- [x] Overnight intelligence report: Markdown, JSON, HTML and chat, for successful and failed slots (ADR-008).
+- [ ] **Phase F (approval required):** six-hour endurance run. The 2026-12-20 attempt had 7/7 slots succeed but only 1 h 19 min of observed activity, so it must be repeated.

@@ -1,7 +1,7 @@
 # DevNight AI
 
 **Challenge:** Night Shift — Your Agents Take the Night Shift\
-**Current Stage:** Phase F — Complete. **8 h 0 m 42 s unattended dry-run PASSED** (7/7 scheduled hourly slots succeeded, single PID `15008`, zero restarts, zero errors, zero GitHub mutations). Tests (71/71), recovery tests (19/19), manual Ctrl+C shutdown (RUN-006), and SonarQube Cloud Quality Gate (**PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage) are complete. See `docs/SIX_HOUR_RUN_LOG.md` and `runs/endurance-run-20261220.jsonl`.
+**Current Stage:** Phase F — in progress. Overnight dry run on 2026-12-20: **7/7 scheduled slots succeeded** with zero restarts and zero GitHub mutations. The records span 8 h 0 min but show only 1 h 19 min of activity, so **a continuous six-hour run has not been demonstrated yet**. Tests (178/178), recovery tests (22/22), and manual Ctrl+C shutdown (RUN-006) pass. The last reported SonarQube Cloud result (2026-12-20) is **PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage. The overnight report code added on 2026-12-22 has **not been scanned**, so the gate for the current code is unknown. See `docs/SIX_HOUR_RUN_LOG.md` and `runs/endurance-run-20261220.jsonl`.
 
 DevNight AI is an autonomous GitHub issue triage platform powered by two cooperating AI agents (**Issue Analyst** and **Quality Guardian**) running on **Omega** (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`), developed with **Tirion**, and quality-gated with **SonarQube Cloud**.
 
@@ -48,13 +48,13 @@ To enable approved GitHub write operations (currently limited to `issues.addLabe
 ```powershell
 npm run typecheck     # TypeScript strict check
 npm run build         # Compile to dist/
-npm test              # Unit, integration, and recovery tests (71 tests)
-npm run test:recovery # Crash-recovery, lock, schedule, and app-startup tests (19 tests)
+npm test              # Unit, integration, and recovery tests (178 tests)
+npm run test:recovery # Crash-recovery, lock, schedule, and app-startup tests (22 tests)
 npm run test:coverage # Generate LCOV coverage (coverage/lcov.info)
-npm run test:e2e      # Playwright smoke test (no UI exists yet)
+npm run test:e2e      # Playwright: report dashboard at desktop and mobile widths
 ```
 
-Last verified run (2026-12-20): `typecheck`, `build`, `test` (71/71), `test:recovery` (19/19), and `test:coverage` exit 0. Tests never call real GitHub. "Live mode" tests use a mock Octokit that counts write calls. **Autonomous endurance run PASSED (2026-12-20T19:50:02Z → 2026-12-21T03:50:45Z, 8 h 0 m 42 s, 7/7 slots succeeded)** — see [`runs/endurance-run-20261220.jsonl`](runs/endurance-run-20261220.jsonl) and [`docs/SIX_HOUR_RUN_LOG.md`](docs/SIX_HOUR_RUN_LOG.md).
+Last verified run (2026-12-22): `typecheck`, `build`, `test` (178/178), `test:recovery` (22/22), and `test:e2e` (3/3) exit 0. Tests never call real GitHub. "Live mode" tests use a mock Octokit that counts write calls. Overnight dry run (2026-12-20T19:50:02Z → 2026-12-21T03:50:45Z): 7/7 slots succeeded, but the logs have 6 h 41 min of silent periods, so it does not count as a continuous six-hour run — see [`runs/endurance-run-20261220.jsonl`](runs/endurance-run-20261220.jsonl) and [`docs/SIX_HOUR_RUN_LOG.md`](docs/SIX_HOUR_RUN_LOG.md).
 
 ## AI Tools Used
 
@@ -78,15 +78,29 @@ npm start   # builds, loads .env if present, starts the daemon (dry-run unless D
 ```
 
 - Logs go to `runs/devnight-service.jsonl` (service events and health) and `runs/<epoch>.jsonl` (each run). Reports go to `runs/reports/<epoch>-morning-report.md`.
+- After every executed slot, including failed ones, the service refreshes an **overnight intelligence report**: `runs/reports/overnight-<start>-overnight-report.{md,json,html}` and `-overnight-summary.txt` for Slack or Discord.
 - On restart, an interrupted slot resumes from its checkpoint under the same epoch.
 - Ctrl+C once stops polling, lets the in-flight run finish, and exits. Pressing it again exits at once, and the slot resumes on the next start.
 - Architecture: `docs/ARCHITECTURE.md` §6.
+
+## Overnight Intelligence Report
+
+```powershell
+npm run report -- --since 2026-12-20T19:50:00Z --until 2026-12-21T04:00:00Z   # default: the last 24 hours
+```
+
+This only reads saved files. It never starts the scheduler or calls GitHub or a model. Add `--out <folder>` to choose where the report goes. Real examples are in [`docs/examples/`](docs/examples/):
+
+- **2026-12-20, 7 of 7 slots succeeded**, but the night was only partly observed.
+- **2026-12-18 to 19, 3 of 7 slots succeeded**, with four real failures.
+
+The report shows elapsed time and observed activity separately, and marks every figure that is inferred or was never recorded.
 
 ## SonarQube Cloud & Tirion Vortex
 
 Configuration lives in `sonar-project.properties` (`sonar.projectKey=nihar-shadow_devnight-ai`, `sonar.organization=nihar-shadow`, `sonar.sources=src`, `sonar.tests=tests`, `sonar.javascript.lcov.reportPaths=coverage/lcov.info`).
 
-**Status:** SonarQube Cloud Quality Gate **PASSED** (reported ratings: Security A, Reliability A, Maintainability A; coverage 96.3%). The `src/github/duplicates.ts` line 89 `localeCompare()` reliability fix has been applied locally.
+**Status:** The last reported SonarQube Cloud result (2026-12-20) is **PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage. The overnight report code added on 2026-12-22 has **not been scanned**, so the gate for the current code is unknown. The `src/github/duplicates.ts` line 89 `localeCompare()` reliability fix has been applied locally.
 
 1. In SonarQube Cloud (sonarcloud.io), create or choose an organization and create project `nihar-shadow_devnight-ai` (manual / other-CI analysis).
 2. Set `sonar.organization` in `sonar-project.properties` to your organization key.

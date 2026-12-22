@@ -9,6 +9,7 @@ import { loadWorkflowCheckpoint, withRunLock } from "./omega/checkpoint.js";
 import { detectInterruptedRuns, resumeFromCheckpoint } from "./omega/recovery.js";
 import { createTriageRunner } from "./omega/runtime.js";
 import { buildTriageWorkflow, createTriageTools } from "./omega/workflow.js";
+import { generateOvernightReport } from "./reports/generate.js";
 import { collectRuntimeHealth, startNightlyDaemon } from "./scheduler/nightly-runner.js";
 import { ExecutionStore } from "./storage/execution-store.js";
 
@@ -30,6 +31,7 @@ export interface DevNightApp {
 }
 
 const DEFAULT_MAX_ISSUES = 25;
+const REPORT_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 interface SlotContext {
   readonly config: EnvironmentConfig;
@@ -112,6 +114,8 @@ export function startDevNight(options: DevNightAppOptions = {}): DevNightApp {
     octokit: options.octokit,
   });
   const store = new ExecutionStore(config.omegaDataDir);
+  // Taken before service.start is logged, so the report window always includes that event.
+  const startedAtMs = Date.now();
   const service = new RunLogger({ runId: "devnight-service", logDir: config.omegaLogDir, knownSecrets });
   const sampleHealth = () =>
     collectRuntimeHealth({ dataDir: config.omegaDataDir, logDir: config.omegaLogDir });
@@ -138,13 +142,43 @@ export function startDevNight(options: DevNightAppOptions = {}): DevNightApp {
     data: { interruptedRunIds: interrupted.map((e) => e.runId) },
   });
 
+  /**
+   * Refreshes the overnight report after a slot has settled, whatever its result. It runs once the scheduler
+   * has saved that result, and swallows its own errors, so reporting can never change a run's outcome.
+   * A long-lived service gets one report per 24 hours of uptime.
+   */
+  const refreshOvernightReport = () => {
+    try {
+      const now = Date.now();
+      const windowStart = startedAtMs + Math.floor((now - startedAtMs) / REPORT_WINDOW_MS) * REPORT_WINDOW_MS;
+      const saved = generateOvernightReport({
+        dataDir: config.omegaDataDir,
+        logDir: config.omegaLogDir,
+        outputDir: join(config.omegaLogDir, "reports"),
+        since: new Date(windowStart).toISOString(),
+        until: new Date(now).toISOString(),
+        knownSecrets,
+      });
+      service.log({
+        event: "report.saved",
+        data: { status: saved.report.status, htmlPath: saved.htmlPath, markdownPath: saved.markdownPath },
+      });
+    } catch (error) {
+      service.log({
+        level: "error",
+        event: "report.failed",
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
+  };
+
   const slot: SlotContext = { config, model, github, store, knownSecrets };
   const daemon = startNightlyDaemon({
     dataDir: config.omegaDataDir,
     pollIntervalMs: config.pollIntervalMs,
     scheduleIntervalMs: config.scheduleIntervalMs,
     executeRun: ({ epoch }) => runScheduledSlot(slot, epoch),
-    onTick: (result) =>
+    onTick: (result) => {
       service.log({
         level: result.status === "failed" ? "error" : "info",
         event: "schedule.tick",
@@ -156,7 +190,11 @@ export function startDevNight(options: DevNightAppOptions = {}): DevNightApp {
           health: { ...sampleHealth() },
         },
         ...(result.error ? { error: result.error } : {}),
-      }),
+      });
+      if (result.executed) {
+        refreshOvernightReport();
+      }
+    },
     onError: (error) =>
       service.log({
         level: "error",

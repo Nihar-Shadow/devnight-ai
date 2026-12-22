@@ -304,28 +304,38 @@ export function createTriageTools(deps: TriageWorkflowDeps): ToolDefinition[] {
       });
 
       if (deps.reportDir) {
-        const logRecords = deps.logger.readRecords();
-        const saved = saveMorningReport(
-          deps.reportDir,
-          buildMorningReport({
-            runId: deps.runId,
-            repository: report.repository,
-            dryRun: report.dryRun,
-            startedAt: logRecords[0]?.timestamp ?? report.generatedAt,
-            endedAt: report.generatedAt,
-            proposals:
-              typeof args.analystJson === "string" ? parseAnalystProposals(args.analystJson) : [],
-            reviews: verifiedReviews,
-            actions,
-            duplicateCandidatesByIssue: lastDiscovered?.duplicateCandidatesByIssue ?? {},
-            logRecords,
-          })
-        );
-        deps.logger.log({
-          event: "report.saved",
-          step: "generate_morning_report",
-          data: { markdownPath: saved.markdownPath, jsonPath: saved.jsonPath },
-        });
+        // The triage work is already done and saved: a report that cannot be written must not fail the run.
+        try {
+          const logRecords = deps.logger.readRecords();
+          const saved = saveMorningReport(
+            deps.reportDir,
+            buildMorningReport({
+              runId: deps.runId,
+              repository: report.repository,
+              dryRun: report.dryRun,
+              startedAt: logRecords[0]?.timestamp ?? report.generatedAt,
+              endedAt: report.generatedAt,
+              proposals:
+                typeof args.analystJson === "string" ? parseAnalystProposals(args.analystJson) : [],
+              reviews: verifiedReviews,
+              actions,
+              duplicateCandidatesByIssue: lastDiscovered?.duplicateCandidatesByIssue ?? {},
+              logRecords,
+            })
+          );
+          deps.logger.log({
+            event: "report.saved",
+            step: "generate_morning_report",
+            data: { markdownPath: saved.markdownPath, jsonPath: saved.jsonPath },
+          });
+        } catch (error) {
+          deps.logger.log({
+            level: "error",
+            event: "report.failed",
+            step: "generate_morning_report",
+            error: error instanceof Error ? error.message : String(error),
+          });
+        }
       }
 
       deps.logger.log({

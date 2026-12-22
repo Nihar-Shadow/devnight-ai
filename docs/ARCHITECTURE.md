@@ -42,6 +42,7 @@
 - **Timestamped Run Logs (`src/logging/run-logger.ts` -> `runs/`):** Structured JSONL logs per run (`runId`, start/end timestamps, agent names, current task, completed/failed steps, checkpoint/recovery events, verification results, errors, final status) with automatic secret redaction.
 - **Nightly Runner (`src/scheduler/nightly-runner.ts`):** Configurable cadence, persisted `lastRunAt` / active-run lock to prevent overlapping runs, graceful shutdown (`SIGINT`/`SIGTERM`), and 6+ hour endurance support.
 - **Morning Report (`src/reports/morning-report.ts`):** Summarizes discovered issues, analyst proposals, guardian approvals/rejections, executed/dry-run actions, and recovery events.
+- **Overnight Intelligence Report (`src/reports/`, ADR-008):** `evidence.ts` reads the service log, run logs, checkpoints, scheduler state, ledger and Omega journal without writing to them. `overnight-report.ts` turns that into one model. `render-text.ts` and `render-html.ts` print the model. `generate.ts` redacts and saves. The app runs it after every executed slot, and `src/report.ts` runs it on demand.
 
 ## 5. Module Layout (`src/`)
 - `src/agents/` — `issue-analyst.ts`, `quality-guardian.ts`
@@ -50,7 +51,7 @@
 - `src/logging/` — `run-logger.ts`
 - `src/scheduler/` — `nightly-runner.ts`
 - `src/storage/` — `execution-store.ts`
-- `src/reports/` — `morning-report.ts`
+- `src/reports/` — `morning-report.ts`, `evidence.ts`, `overnight-report.ts`, `render-text.ts`, `render-html.ts`, `generate.ts`
 - `src/config/` — `environment.ts`
 
 ## 6. Production Startup (`npm start` → `src/main.ts` → `src/app.ts`)

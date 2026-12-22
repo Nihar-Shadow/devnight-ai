@@ -14,6 +14,8 @@
     "start": "node --env-file-if-exists=.env dist/src/main.js",
     "prepreflight": "tsc",
     "preflight": "node --env-file-if-exists=.env dist/src/preflight.js",
+    "prereport": "tsc",
+    "report": "node dist/src/report.js",
     "test": "node --import tsx --test tests/unit/**/*.test.ts tests/integration/**/*.test.ts tests/recovery/**/*.test.ts",
     "test:recovery": "node --import tsx --test tests/recovery/**/*.test.ts",
     "test:coverage": "node --import tsx --experimental-test-coverage --test --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/unit/**/*.test.ts tests/integration/**/*.test.ts tests/recovery/**/*.test.ts",

@@ -69,12 +69,21 @@ These use the real app, the real Omega Anthropic provider against a local fake o
 - **Provider:** it initializes with credentials. Missing or unsupported provider, missing key and an invalid model fail clearly without echoing the key. Interval validation. An interrupted slot reuses its epoch with no backoff; a failed slot backs off.
 
 ### E2E (`tests/e2e/`)
-Only a Playwright smoke check. The project has no UI (TEST-001).
+`dashboard.spec.ts` opens a generated dashboard built from hostile, failed synthetic data at 1280 px and 375 px: content is visible, no script or image is created, nothing is requested over the network, and the page does not scroll sideways.
+
+### Overnight Report (`tests/unit/overnight-report.test.ts`, `tests/recovery/overnight-report-app.test.ts`)
+All nights in these tests are synthetic (`tests/fixtures/overnight-fixture.ts`) and labelled as such in the output.
+- **Outcomes:** succeeded, failed, partly completed, interrupted, and recovered runs, with figures checked against the underlying records.
+- **Honesty:** silent periods, the six-hour claim, unclean stops, missing files shown as unavailable, damaged files shown as incidents.
+- **Safety:** redaction in all four formats, HTML and Markdown escaping, evidence files unchanged.
+- **Review regressions (`tests/unit/overnight-report-review.test.ts`):** one test or more for each finding of the 2026-12-22 review: secret fragments at many cut positions, shared terms, six-hour proof, label provenance, early service death, retries, malformed records, links. Tests named R1 to R20 and S1 to S4 cover the second review and its re-check, which attacked those fixes.
+- **Redaction against ordinary words (`tests/unit/duplicate-redaction.test.ts`):** `sk-` keys are hidden but words such as "Disk-usage" are not; duplicate scores and terms for three reported examples; the evidence the Guardian receives in a dry run; no credential used as a shared term.
+- **Real app:** a failed slot produces all four files, a blocked reports folder does not fail the run, and the command line works without credentials.
 
 ## Not Yet Covered
 - The real Anthropic API (needs a key and approval): JSON compliance of real model output (RUN-005).
 - `main.ts` OS-signal handling (RUN-006; Windows cannot send SIGINT to a child).
-- The six-hour soak itself (Phase F).
+- A continuous six-hour run (Phase F, RUN-008).
 
 ## Verification Honesty Rule
-Never report any test suite or quality gate as passing unless it was executed after the final edit with all assertions observed passing. SonarQube Cloud: **no live analysis has run, so the quality gate is unknown.**
+Never report any test suite or quality gate as passing unless it was executed after the final edit with all assertions observed passing. The last reported SonarQube Cloud result (2026-12-20) is **PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage. The overnight report code added on 2026-12-22 has **not been scanned**, so the gate for the current code is unknown.
