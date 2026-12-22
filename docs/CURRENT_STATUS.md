@@ -2,7 +2,7 @@
 
 - **Last Updated:** 2026-12-22
 - **Current Phase:** Phase F — in progress. The overnight dry run (`2026-12-20T19:50:02.317Z` → `2026-12-21T03:50:45.118Z`, `pid=15008`) had 7/7 slots succeed with 0 restarts and 0 GitHub mutations. Its records show only 1 h 19 min of activity in 8 h 0 min, so **continuous six-hour operation is not demonstrated**. See the correction in `docs/SIX_HOUR_RUN_LOG.md`.
-- **Latest Milestone (2026-12-22, committed locally as `bbb55b9`, not pushed):** overnight intelligence report (ADR-008), with the findings of two independent reviews fixed, except those listed as accepted in KNOWN_ISSUES. `npm run typecheck`, `npm run build`, `npm test` (178/178), `npm run test:recovery` (22/22) and `npm run test:e2e` (3/3) pass. The example reports in `docs/examples/` follow in a second, documentation-only commit. Next: user approval to push. After that, repeat the endurance run on a host that stays awake (needs approval).
+- **Latest Milestone (2026-12-22, committed locally, not pushed):** overnight intelligence report (ADR-008), with the findings of two independent reviews fixed, except those listed as accepted in KNOWN_ISSUES. `npm run typecheck`, `npm run build`, `npm test` (184/184), `npm run test:recovery` (22/22) and `npm run test:e2e` (3/3) pass. Example reports are in `docs/examples/`. Duplicate detection now processes each issue's text once per batch: 25 crafted issues went from 10,950 ms to 370 ms, and 25 ordinary issues from 132 ms to 8 ms (medians on one machine), with identical results. The redaction patterns are still slow on crafted text, at roughly 15 to 35 ms per issue (PERF-001). Next: user approval to push. After that, repeat the endurance run on a host that stays awake (needs approval).
 - **Previous Milestones (counts at that time):** Tests (71/71), recovery tests (19/19), live Gemini dry-run (Trial 3, 2/2 slots), manual Ctrl+C shutdown (RUN-006), and SonarQube Cloud Quality Gate (**PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage) are complete.
 
 ## LLM Provider Configuration
@@ -159,7 +159,7 @@ Preflight (`npm run preflight`) returned `ok: true`, `envFileLoaded: true`, `dry
 | Live LLM provider | **PASS (Gemini, real API)** / mocked only (Anthropic) | Trial 3: 2/2 slots, schema-valid output from both agents |
 | Schedule cadence for the six-hour run | PASS (configured) | 1 h, clean start (`lastRunAt: null`), env and state agree. Verified read-only 2026-12-19 |
 | Token usage / cost telemetry | NOT AVAILABLE | OBS-001 |
-| SonarQube Cloud quality gate | **PASS** (last reported 2026-12-20) | The last reported SonarQube Cloud result (2026-12-20) is **PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage. The overnight report code added on 2026-12-22 has **not been scanned**, so the gate for the current code is unknown. |
+| SonarQube Cloud quality gate | **PASS** (last reported 2026-12-20) | The last reported SonarQube Cloud result (2026-12-20) is **PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage. The code added on 2026-12-22 (overnight report and faster duplicate detection) has **not been scanned**, so the gate for the current code is unknown. |
 
 ## Blockers Requiring User Action
 1. ~~Schedule cadence~~ **Done 2026-12-19:** 1-hour clean start applied (see Schedule Cadence). To roll back, copy `data/backups/schedule-state.20261219T-pre-1h-proposal.json` back with the daemon stopped.
@@ -175,11 +175,13 @@ Preflight (`npm run preflight`) returned `ok: true`, `envFileLoaded: true`, `dry
 3. ~~RUN-006~~ **Done 2026-12-19:** manual Ctrl+C verified (`service.stop` at `2026-12-19T14:23:59.957Z`, 0 orphan `node` processes, 0 stale locks, checkpoints/journal/ledgers intact, `npm run test:recovery` 19/19 passed).
 
 ## Next Exact Task
-Get approval to push the two local commits (`bbb55b9` and the example reports). Fix the duplicate-detection slowdown (PERF-001). Then, with approval, repeat the six-hour run with host sleep disabled and generate its report.
+Get approval to push the three local commits (`bbb55b9`, `302edb6` and `986a260`) and the documentation update that follows them. Then, with approval, repeat the six-hour run with host sleep disabled and generate its report.
 
 **Files in `bbb55b9`:** `src/reports/{evidence,overnight-report,render-text,render-html,generate}.ts`, `src/report.ts` (new); `src/app.ts`, `src/index.ts`, `src/config/environment.ts`, `src/github/duplicates.ts`, `src/logging/run-logger.ts`, `src/omega/workflow.ts`, `src/scheduler/nightly-runner.ts`, `package.json`, `tsconfig.json`; tests in `tests/unit/overnight-report.test.ts`, `tests/unit/overnight-report-review.test.ts`, `tests/unit/duplicate-redaction.test.ts`, `tests/recovery/overnight-report-app.test.ts`, `tests/e2e/dashboard.spec.ts`, `tests/fixtures/overnight-fixture.ts`; docs.
 
-**Files in the second commit:** `docs/examples/` (eight report files built from real saved records of two nights, four dashboard screenshots and an index), `docs/CURRENT_STATUS.md`, `docs/KNOWN_ISSUES.md`. No source or configuration changes.
+**Files in `302edb6`:** `docs/examples/` (eight report files built from real saved records of two nights, four dashboard screenshots and an index), `docs/CURRENT_STATUS.md`, `docs/KNOWN_ISSUES.md`. No source or configuration changes.
+
+**Files in `986a260`:** `src/github/duplicates.ts`, `src/omega/workflow.ts`, `src/reports/overnight-report.ts`, `tests/unit/duplicate-performance.test.ts`, `docs/KNOWN_ISSUES.md`.
 
 ### Earlier task list (historical)
 Wait for review. Then: (a) ~~apply the 1-hour schedule~~ (done), (b) ~~manual Ctrl+C check RUN-006~~ (done), (c) SonarQube Cloud initial commit, scan, and quality-gate check. Phase F (six-hour run) starts only after SONAR-001 and explicit approval.

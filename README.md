@@ -1,13 +1,13 @@
 # DevNight AI
 
 **Challenge:** Night Shift — Your Agents Take the Night Shift\
-**Current Stage:** Phase F — in progress. Overnight dry run on 2026-12-20: **7/7 scheduled slots succeeded** with zero restarts and zero GitHub mutations. The records span 8 h 0 min but show only 1 h 19 min of activity, so **a continuous six-hour run has not been demonstrated yet**. Tests (178/178), recovery tests (22/22), and manual Ctrl+C shutdown (RUN-006) pass. The last reported SonarQube Cloud result (2026-12-20) is **PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage. The overnight report code added on 2026-12-22 has **not been scanned**, so the gate for the current code is unknown. See `docs/SIX_HOUR_RUN_LOG.md` and `runs/endurance-run-20261220.jsonl`.
+**Current Stage:** Phase F — in progress. Overnight dry run on 2026-12-20: **7/7 scheduled slots succeeded** with zero restarts and zero GitHub mutations. The records span 8 h 0 min but show only 1 h 19 min of activity, so **a continuous six-hour run has not been demonstrated yet**. Tests (184/184), recovery tests (22/22), and manual Ctrl+C shutdown (RUN-006) pass. The last reported SonarQube Cloud result (2026-12-20) is **PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage. The code added on 2026-12-22 (overnight report and faster duplicate detection) has **not been scanned**, so the gate for the current code is unknown. See `docs/SIX_HOUR_RUN_LOG.md` and `runs/endurance-run-20261220.jsonl`.
 
 DevNight AI is an autonomous GitHub issue triage platform powered by two cooperating AI agents (**Issue Analyst** and **Quality Guardian**) running on **Omega** (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`), developed with **Tirion**, and quality-gated with **SonarQube Cloud**.
 
 ## Architecture
 
-- **Issue Analyst (Agent 1):** Discovers new GitHub issues, analyzes titles/descriptions, classifies type and priority, recommends labels, detects potential duplicates, and proposes actions.
+- **Issue Analyst (Agent 1):** Discovers new GitHub issues, analyzes titles/descriptions, classifies type and priority, recommends labels, detects potential duplicates, and proposes actions. Duplicate matching processes each issue's text once per batch; its remaining cost on hostile text is recorded as PERF-001 in `docs/KNOWN_ISSUES.md`.
 - **Quality Guardian (Agent 2):** Independently verifies classifications, evaluates duplicate evidence, checks proposed labels, rejects uncertain/unsupported actions, records verification results, and approves safe actions.
 - **Omega Durable Runtime:** Superstep checkpointing (`data/checkpoints/`), persistent idempotency ledger (`data/`), timestamped secret-redacted JSONL run logs (`runs/`), and scheduled nightly execution.
 
@@ -48,13 +48,13 @@ To enable approved GitHub write operations (currently limited to `issues.addLabe
 ```powershell
 npm run typecheck     # TypeScript strict check
 npm run build         # Compile to dist/
-npm test              # Unit, integration, and recovery tests (178 tests)
+npm test              # Unit, integration, and recovery tests (184 tests)
 npm run test:recovery # Crash-recovery, lock, schedule, and app-startup tests (22 tests)
 npm run test:coverage # Generate LCOV coverage (coverage/lcov.info)
 npm run test:e2e      # Playwright: report dashboard at desktop and mobile widths
 ```
 
-Last verified run (2026-12-22): `typecheck`, `build`, `test` (178/178), `test:recovery` (22/22), and `test:e2e` (3/3) exit 0. Tests never call real GitHub. "Live mode" tests use a mock Octokit that counts write calls. Overnight dry run (2026-12-20T19:50:02Z → 2026-12-21T03:50:45Z): 7/7 slots succeeded, but the logs have 6 h 41 min of silent periods, so it does not count as a continuous six-hour run — see [`runs/endurance-run-20261220.jsonl`](runs/endurance-run-20261220.jsonl) and [`docs/SIX_HOUR_RUN_LOG.md`](docs/SIX_HOUR_RUN_LOG.md).
+Last verified run (2026-12-22): `typecheck`, `build`, `test` (184/184), `test:recovery` (22/22), and `test:e2e` (3/3) exit 0. Tests never call real GitHub. "Live mode" tests use a mock Octokit that counts write calls. Overnight dry run (2026-12-20T19:50:02Z → 2026-12-21T03:50:45Z): 7/7 slots succeeded, but the logs have 6 h 41 min of silent periods, so it does not count as a continuous six-hour run — see [`runs/endurance-run-20261220.jsonl`](runs/endurance-run-20261220.jsonl) and [`docs/SIX_HOUR_RUN_LOG.md`](docs/SIX_HOUR_RUN_LOG.md).
 
 ## AI Tools Used
 
@@ -100,7 +100,7 @@ The report shows elapsed time and observed activity separately, and marks every 
 
 Configuration lives in `sonar-project.properties` (`sonar.projectKey=nihar-shadow_devnight-ai`, `sonar.organization=nihar-shadow`, `sonar.sources=src`, `sonar.tests=tests`, `sonar.javascript.lcov.reportPaths=coverage/lcov.info`).
 
-**Status:** The last reported SonarQube Cloud result (2026-12-20) is **PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage. The overnight report code added on 2026-12-22 has **not been scanned**, so the gate for the current code is unknown. The `src/github/duplicates.ts` line 89 `localeCompare()` reliability fix has been applied locally.
+**Status:** The last reported SonarQube Cloud result (2026-12-20) is **PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage. The code added on 2026-12-22 (overnight report and faster duplicate detection) has **not been scanned**, so the gate for the current code is unknown. The `src/github/duplicates.ts` line 89 `localeCompare()` reliability fix has been applied locally.
 
 1. In SonarQube Cloud (sonarcloud.io), create or choose an organization and create project `nihar-shadow_devnight-ai` (manual / other-CI analysis).
 2. Set `sonar.organization` in `sonar-project.properties` to your organization key.
