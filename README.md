@@ -1,7 +1,7 @@
 # DevNight AI
 
 **Challenge:** Night Shift — Your Agents Take the Night Shift\
-**Current Stage:** Phase E — Verification complete (71/71 tests passing, 19/19 recovery tests passing, live Gemini dry-run passed, manual Ctrl+C graceful shutdown RUN-006 verified, SonarQube Cloud Quality Gate PASSED). **Phase F (six-hour endurance test) has not been performed yet.** See `docs/CURRENT_STATUS.md`.
+**Current Stage:** Phase F — Complete. **8 h 0 m 42 s unattended dry-run PASSED** (7/7 scheduled hourly slots succeeded, single PID `15008`, zero restarts, zero errors, zero GitHub mutations). Tests (71/71), recovery tests (19/19), manual Ctrl+C shutdown (RUN-006), and SonarQube Cloud Quality Gate (**PASSED**: Security A, Reliability A, Maintainability A, 96.3% coverage) are complete. See `docs/SIX_HOUR_RUN_LOG.md` and `runs/endurance-run-20261220.jsonl`.
 
 DevNight AI is an autonomous GitHub issue triage platform powered by two cooperating AI agents (**Issue Analyst** and **Quality Guardian**) running on **Omega** (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`), developed with **Tirion**, and quality-gated with **SonarQube Cloud**.
 
@@ -54,7 +54,15 @@ npm run test:coverage # Generate LCOV coverage (coverage/lcov.info)
 npm run test:e2e      # Playwright smoke test (no UI exists yet)
 ```
 
-Last verified run (2026-12-20): `typecheck`, `build`, `test` (71/71), `test:recovery` (19/19), and `test:coverage` exit 0. Tests never call real GitHub. "Live mode" tests use a mock Octokit that counts write calls. **The six-hour endurance test has not been performed yet.**
+Last verified run (2026-12-20): `typecheck`, `build`, `test` (71/71), `test:recovery` (19/19), and `test:coverage` exit 0. Tests never call real GitHub. "Live mode" tests use a mock Octokit that counts write calls. **Autonomous endurance run PASSED (2026-12-20T19:50:02Z → 2026-12-21T03:50:45Z, 8 h 0 m 42 s, 7/7 slots succeeded)** — see [`runs/endurance-run-20261220.jsonl`](runs/endurance-run-20261220.jsonl) and [`docs/SIX_HOUR_RUN_LOG.md`](docs/SIX_HOUR_RUN_LOG.md).
+
+## AI Tools Used
+
+Besides **Tirion** (development & Sonar Vortex integration), this project uses:
+- **Google Antigravity** — agentic coding assistant used during planning, implementation, debugging, testing, and documentation review.
+- **Google Gemini (`gemini-3.5-flash-lite`)** — live LLM provider powering **Issue Analyst** and **Quality Guardian** via Omega native structured output (`response_format: json_schema, strict: true`).
+- **Anthropic Claude (`claude-opus-5-5`)** — supported optional alternative provider (verified with local mock; no automatic provider switching).
+- **Omega (`@future-agi/omega-core`, `omega-sdk`, `omega-memory`)** — durable agent workflow runtime, checkpointing, and tool journal.
 
 ## Crash Recovery & Nightly Scheduling
 

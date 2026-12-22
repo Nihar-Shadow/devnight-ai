@@ -31,6 +31,7 @@ data/checkpoints/*
 !data/checkpoints/.gitkeep
 runs/*
 !runs/.gitkeep
+!runs/endurance-run-20261220.jsonl
 /reports/
 logs/
 *.log
